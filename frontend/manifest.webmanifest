@@ -1,0 +1,22 @@
+{
+  "id": "/",
+  "name": "ARTVERSE GLOBAL",
+  "short_name": "ARTVERSE",
+  "description": "A global creative ecosystem for artists, designers, students, and creative businesses.",
+  "lang": "en",
+  "start_url": "/customer/index.html",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0b1020",
+  "theme_color": "#0b1020",
+  "categories": ["art", "design", "education"],
+  "icons": [
+    {
+      "src": "/shared/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
