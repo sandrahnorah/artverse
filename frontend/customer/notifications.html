@@ -132,8 +132,9 @@ margin-top:20px;gap:10px;flex-wrap:wrap}
  </footer>
 </div>
 
+<script src="/shared/config.js"></script>
 <script>
-const API = `${location.protocol}//${location.hostname}:5001/api/v1`;
+const API = window.ARTVERSE_API_BASE;
 const $ = id => document.getElementById(id);
 
 let page = 1;

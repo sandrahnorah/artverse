@@ -140,8 +140,9 @@ small.hint{color:var(--muted);font-size:11px}
  </div>
 </main>
 
+<script src="/shared/config.js"></script>
 <script>
-const API = `${location.protocol}//${location.hostname}:5001/api/v1/auth`;
+const API = `${window.ARTVERSE_API_BASE}/auth`;
 const $ = id => document.getElementById(id);
 const theme = localStorage.getItem('artverse-theme') || 'dark';
 document.documentElement.dataset.theme = theme;

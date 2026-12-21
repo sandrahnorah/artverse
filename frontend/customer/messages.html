@@ -216,8 +216,9 @@ button{cursor:pointer}
 </main>
 </div>
 
+<script src="/shared/config.js"></script>
 <script>
-const API = `${location.protocol}//${location.hostname}:5001/api/v1`;
+const API = window.ARTVERSE_API_BASE;
 const $ = id => document.getElementById(id);
 
 let currentUser = null;

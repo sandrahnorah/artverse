@@ -184,8 +184,9 @@ hr{border:0;border-top:1px solid var(--line);margin:19px 0}
  </div>
 </main>
 
+<script src="/shared/config.js"></script>
 <script>
-const API = `${location.protocol}//${location.hostname}:5001/api/v1`;
+const API = window.ARTVERSE_API_BASE;
 const $ = id => document.getElementById(id);
 let projects = [];
 let editingId = null;

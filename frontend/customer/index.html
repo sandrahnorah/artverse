@@ -120,8 +120,9 @@ header{padding:0 5%}
 
 <footer>© 2026 ARTVERSE GLOBAL · Where imagination becomes creation.</footer>
 
+<script src="/shared/config.js"></script>
 <script>
-const API = `${location.protocol}//${location.hostname}:5001/api/v1/auth`;
+const API = `${window.ARTVERSE_API_BASE}/auth`;
 const loginForm = document.getElementById('loginForm');
 const registerForm = document.getElementById('registerForm');
 const message = document.getElementById('message');

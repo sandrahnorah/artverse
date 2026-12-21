@@ -51,8 +51,9 @@ footer{text-align:center;color:var(--muted);padding:35px}
  <section class="projects" id="projects"></section>
 </main>
 <footer>Where imagination becomes creation. · ARTVERSE GLOBAL</footer>
+<script src="/shared/config.js"></script>
 <script>
-const API=`${location.protocol}//${location.hostname}:5001/api/v1`;
+const API=window.ARTVERSE_API_BASE;
 const $=id=>document.getElementById(id);
 document.documentElement.dataset.theme=localStorage.getItem('artverse-theme')||'dark';
 $('themeButton').onclick=()=>{

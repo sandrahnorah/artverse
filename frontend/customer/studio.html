@@ -24,8 +24,9 @@
 <section class="columns"><div><section class="panel"><div class="panel-head"><h3>Project workspaces</h3><span class="muted" id="listMeta"></span></div><div id="workspaceList" class="workspace-list"><div class="loading">Loading Studio workspaces…</div></div><div class="actions"><button class="btn mini" id="loadMore">Load more</button></div></section><section class="panel"><div class="panel-head"><h3>Accept an invitation</h3></div><div class="muted">Paste the single-use invitation token shared with your account.</div><div class="field"><label for="inviteToken">Invitation token</label><input id="inviteToken" autocomplete="off" spellcheck="false"></div><button class="btn primary" id="acceptInvite">Accept invitation</button></section></div>
 <div><section class="panel"><div class="panel-head"><h3 id="detailTitle">Workspace details</h3><span id="detailRole" class="pill">Select a workspace</span></div><div id="workspaceDetail" class="empty">Choose a workspace to manage its brief, tasks, collaborators, media and reviews.</div></section><section class="panel"><div class="panel-head"><h3>Invitations</h3><button class="btn mini" id="refreshInvites">Refresh</button></div><div id="invitationList" class="small-list"><span class="muted">Loading invitations…</span></div></section><section class="panel"><div class="panel-head"><h3>Quick start</h3></div><p class="muted">A Studio workspace builds on a project already in your ARTVERSE portfolio. Create a portfolio project first, then connect it here.</p><a class="btn" href="/customer/portfolio.html">Open My Projects →</a></section></div></section>
 </main></div><div id="modalRoot"></div><div id="toastRoot"></div>
+<script src="/shared/config.js"></script>
 <script>
-const API=`${location.protocol}//${location.hostname}:5001/api/v1`;
+const API=window.ARTVERSE_API_BASE;
 const state={workspaces:[],page:1,limit:20,selected:null,detailTab:'overview'};
 const $=id=>document.getElementById(id);
 function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
