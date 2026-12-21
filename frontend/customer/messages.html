@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1020">
+<title>Messages | ARTVERSE GLOBAL</title>
+<style>
+:root{
+ --bg:#0b1020;--panel:#141d32;--panel2:#101a2e;
+ --text:#f4f7ff;--muted:#9ba9c2;--line:#26334c;
+ --blue:#4388ff;--orange:#ff873d;--danger:#ff6262;
+}
+[data-theme="light"]{
+ --bg:#f4f7fc;--panel:#fff;--panel2:#edf2fa;
+ --text:#142039;--muted:#65738b;--line:#dce4f0;
+ --blue:#2468db;--orange:#e96b24;--danger:#d94343;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+.layout{display:flex;min-height:100vh}
+.sidebar{
+ width:245px;position:fixed;inset:0 auto 0 0;overflow-y:auto;
+ background:var(--panel2);border-right:1px solid var(--line);
+ padding:24px 16px;z-index:5
+}
+.logo{font-size:18px;font-weight:900;letter-spacing:1px;padding:7px 9px 30px}
+.logo span{color:var(--orange)}
+.section-label{font-size:10px;letter-spacing:2px;color:var(--muted);padding:15px 10px 8px}
+.nav a{
+ display:flex;align-items:center;gap:12px;padding:12px 11px;
+ border-radius:9px;color:var(--muted);font-size:13px;text-decoration:none;margin:3px 0
+}
+.nav a:hover,.nav a.active{background:var(--panel);color:var(--text)}
+.nav a.active{border-left:3px solid var(--blue)}
+.nav a b{width:20px;text-align:center}
+.sidebar-bottom{margin-top:25px;border-top:1px solid var(--line);padding-top:14px}
+.main{margin-left:245px;width:calc(100% - 245px);padding:25px 30px;min-width:0}
+.topbar{display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding-bottom:18px}
+.topbar h1{font-size:23px;margin:0}
+.topbar .muted{margin-right:auto}
+.small-btn{
+ border:1px solid var(--line);background:var(--panel);color:var(--text);
+ padding:10px 13px;border-radius:9px
+}
+.workspace{
+ height:calc(100vh - 115px);min-height:520px;margin-top:20px;
+ display:grid;grid-template-columns:320px minmax(0,1fr);
+ border:1px solid var(--line);border-radius:15px;overflow:hidden;background:var(--panel)
+}
+.inbox{border-right:1px solid var(--line);display:flex;flex-direction:column;min-width:0}
+.inbox-head{padding:19px;border-bottom:1px solid var(--line)}
+.inbox-head h2{font-size:17px;margin:0 0 13px}
+.search{
+ width:100%;padding:11px 12px;border:1px solid var(--line);
+ background:var(--bg);color:var(--text);border-radius:9px;outline:none
+}
+.conversation-list{overflow-y:auto;flex:1}
+.conversation{
+ width:100%;display:flex;gap:11px;align-items:center;text-align:left;
+ padding:15px;border:0;border-bottom:1px solid var(--line);
+ background:transparent;color:var(--text)
+}
+.conversation:hover,.conversation.active{background:var(--panel2)}
+.avatar{
+ width:42px;height:42px;flex:0 0 42px;border-radius:50%;
+ display:grid;place-items:center;background:#244d91;color:white;font-weight:bold
+}
+.conversation-info{min-width:0;flex:1}
+.conversation-top{display:flex;justify-content:space-between;gap:8px}
+.conversation-name{font-size:13px;font-weight:bold;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.conversation-time{font-size:10px;color:var(--muted);white-space:nowrap}
+.conversation-preview{
+ font-size:11px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;
+ white-space:nowrap;margin-top:7px
+}
+.unread-dot{width:8px;height:8px;border-radius:50%;background:var(--orange);flex:0 0 8px}
+.chat{display:flex;flex-direction:column;min-width:0;min-height:0}
+.chat-head{
+ padding:15px 19px;border-bottom:1px solid var(--line);
+ display:flex;align-items:center;gap:12px;min-height:75px
+}
+.chat-person{min-width:0;flex:1}
+.chat-person strong{display:block;font-size:14px}
+.chat-person small{display:block;color:var(--muted);margin-top:5px;font-size:11px}
+.chat-actions{display:flex;gap:8px}
+.chat-actions button{
+ background:var(--panel2);border:1px solid var(--line);
+ color:var(--text);border-radius:8px;padding:8px 10px;font-size:11px
+}
+.messages{
+ flex:1;overflow-y:auto;padding:22px;display:flex;flex-direction:column;gap:13px
+}
+.message-row{display:flex}
+.message-row.mine{justify-content:flex-end}
+.bubble{
+ max-width:min(75%,560px);padding:11px 14px;border-radius:13px;
+ background:var(--panel2);border:1px solid var(--line);
+ font-size:13px;line-height:1.55;overflow-wrap:anywhere
+}
+.mine .bubble{background:#173d79;border-color:#28559a;color:#fff}
+.message-meta{font-size:9px;opacity:.7;margin-top:7px;text-align:right}
+.message-attachments{margin-top:8px;display:grid;gap:6px}
+.message-attachments a{color:inherit;font-size:11px;text-decoration:underline}
+.composer{padding:15px;border-top:1px solid var(--line)}
+.composer textarea{
+ width:100%;min-height:75px;max-height:150px;resize:vertical;
+ border:1px solid var(--line);border-radius:10px;padding:12px;
+ background:var(--bg);color:var(--text);outline:none
+}
+.composer-bottom{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:9px}
+.composer-bottom small{color:var(--muted);font-size:10px}
+.send-btn{
+ background:var(--blue);color:white;border:0;border-radius:9px;
+ padding:11px 19px;font-weight:bold
+}
+.send-btn:disabled{opacity:.5;cursor:not-allowed}
+.empty{margin:auto;text-align:center;padding:25px;color:var(--muted);max-width:340px}
+.empty strong{display:block;color:var(--text);font-size:16px;margin-bottom:9px}
+.empty p{font-size:12px;line-height:1.7}
+.notice{padding:12px 15px;border-radius:9px;background:var(--panel2);color:var(--muted);font-size:12px;margin:12px 0}
+.hidden{display:none!important}
+.mobile-menu{display:none}
+@media(max-width:850px){
+ .sidebar{width:205px}.main{margin-left:205px;width:calc(100% - 205px);padding:20px}
+ .workspace{grid-template-columns:275px minmax(0,1fr)}
+}
+@media(max-width:650px){
+ .sidebar{display:none}.main{margin:0;width:100%;padding:13px}
+ .mobile-menu{display:inline-block}
+ .topbar h1{font-size:19px}
+ .workspace{height:calc(100dvh - 105px);min-height:450px;margin-top:12px;display:block;position:relative}
+ .inbox{height:100%;border:0}
+ .chat{display:none;height:100%;position:absolute;inset:0;background:var(--panel)}
+ .workspace.chat-open .inbox{display:none}
+ .workspace.chat-open .chat{display:flex}
+ .chat-head{padding:12px}
+ .messages{padding:14px}
+ .bubble{max-width:88%}
+ .composer{padding:10px}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+ <div class="logo">ARTVERSE <span>GLOBAL</span></div>
+ <div class="section-label">WORKSPACE</div>
+ <nav class="nav">
+  <a href="/customer/dashboard.html"><b>▦</b>Overview</a>
+  <a href="/customer/profile.html"><b>◉</b>My Profile</a>
+  <a href="/customer/portfolio.html"><b>▧</b>My Projects</a>
+  <a href="/explore.html"><b>⌕</b>Explore</a>
+  <a href="/gallery.html"><b>▣</b>Discover Gallery</a>
+  <a class="active" href="/customer/messages.html"><b>✉</b>Messages</a>
+ </nav>
+ <div class="section-label">CREATIVE DIVISIONS</div>
+ <nav class="nav">
+  <a href="/studio.html"><b>✎</b>ARTVERSE Studio</a>
+  <a href="/ai.html"><b>✧</b>ARTVERSE AI</a>
+  <a href="/academy.html"><b>▤</b>ARTVERSE Academy</a>
+  <a href="/market.html"><b>◇</b>ARTVERSE Market</a>
+  <a href="/gallery.html"><b>▧</b>ARTVERSE Gallery</a>
+  <a href="/connect.html"><b>◎</b>ARTVERSE Connect</a>
+  <a href="/pro.html"><b>▣</b>ARTVERSE Pro</a>
+  <a href="/research.html"><b>⌬</b>ARTVERSE Research</a>
+ </nav>
+ <div class="section-label">ACCOUNT</div>
+ <nav class="nav sidebar-bottom">
+  <a href="/about.html"><b>ⓘ</b>About ARTVERSE</a>
+  <a href="#" id="logout"><b>↪</b>Sign out</a>
+ </nav>
+</aside>
+
+<main class="main">
+ <header class="topbar">
+  <button class="small-btn mobile-menu" id="backToInbox">☰</button>
+  <h1>Messages</h1>
+  <span class="muted" id="accountRole">ARTVERSE CONNECT</span>
+  <button class="small-btn" id="themeButton">☀ / ☾</button>
+ </header>
+
+ <section class="workspace" id="workspace">
+  <aside class="inbox">
+   <div class="inbox-head">
+    <h2>Conversations</h2>
+    <input class="search" id="search" placeholder="Search conversations..." autocomplete="off">
+   </div>
+   <div class="conversation-list" id="conversationList">
+    <div class="empty">Loading conversations...</div>
+   </div>
+  </aside>
+
+  <section class="chat">
+   <header class="chat-head" id="chatHead">
+    <button class="small-btn mobile-menu" id="mobileBack">←</button>
+    <div class="empty"><strong>Your messages</strong><p>Select a conversation to view messages and continue the discussion.</p></div>
+   </header>
+   <div class="messages" id="messages">
+    <div class="empty"><strong>ARTVERSE CONNECT</strong><p>Private conversations between customers and sellers.</p></div>
+   </div>
+   <form class="composer hidden" id="composer">
+    <textarea id="messageInput" maxlength="5000" placeholder="Write your message..." required></textarea>
+    <div class="composer-bottom">
+     <small>Keep conversations respectful. Maximum 5,000 characters.</small>
+     <button class="send-btn" id="sendButton" type="submit">Send message</button>
+    </div>
+   </form>
+  </section>
+ </section>
+ <div id="pageNotice" class="notice hidden"></div>
+</main>
+</div>
+
+<script>
+const API = `${location.protocol}//${location.hostname}:5001/api/v1`;
+const $ = id => document.getElementById(id);
+
+let currentUser = null;
+let conversations = [];
+let activeConversation = null;
+let sending = false;
+
+function escapeHTML(value){
+ return String(value ?? '').replace(/[&<>"']/g,c=>({
+  '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+ }[c]));
+}
+function initials(name){
+ return String(name || '?').trim().split(/\s+/).slice(0,2)
+  .map(x=>x[0] || '').join('').toUpperCase();
+}
+function dateLabel(value){
+ if(!value)return '';
+ const date=new Date(value);
+ if(Number.isNaN(date.getTime()))return '';
+ return date.toLocaleDateString([], {month:'short',day:'numeric'});
+}
+function timeLabel(value){
+ if(!value)return '';
+ const date=new Date(value);
+ if(Number.isNaN(date.getTime()))return '';
+ return date.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
+}
+function showNotice(message){
+ $('pageNotice').textContent=message;
+ $('pageNotice').classList.remove('hidden');
+}
+function hideNotice(){
+ $('pageNotice').classList.add('hidden');
+}
+async function request(path,options={}){
+ const response=await fetch(API+path,{
+  credentials:'include',
+  ...options,
+  headers:{'Content-Type':'application/json',...(options.headers||{})}
+ });
+ const data=await response.json().catch(()=>({}));
+ if(!response.ok){
+  if(response.status===401) location.href='/customer/index.html';
+  throw new Error(data.error || 'Request failed.');
+ }
+ return data;
+}
+function otherName(item){
+ return item.otherParticipant?.displayName ||
+  item.otherParticipant?.username || 'ARTVERSE member';
+}
+function renderConversations(){
+ const term=$('search').value.trim().toLowerCase();
+ const filtered=conversations.filter(item=>{
+  const name=otherName(item).toLowerCase();
+  const preview=String(item.lastMessage || '').toLowerCase();
+  const context=String(item.context?.title || '').toLowerCase();
+  return name.includes(term)||preview.includes(term)||context.includes(term);
+ });
+ if(!filtered.length){
+  $('conversationList').innerHTML='<div class="empty"><strong>No conversations found</strong><p>Customer and seller conversations will appear here when someone starts a discussion.</p></div>';
+  return;
+ }
+ $('conversationList').innerHTML=filtered.map(item=>{
+  const person=item.otherParticipant || {};
+  const selected=activeConversation?.id===item.id;
+  return `<button class="conversation ${selected?'active':''}" data-id="${escapeHTML(item.id)}">
+   <div class="avatar">${escapeHTML(initials(otherName(item)))}</div>
+   <div class="conversation-info">
+    <div class="conversation-top">
+     <span class="conversation-name">${escapeHTML(otherName(item))}</span>
+     <span class="conversation-time">${escapeHTML(dateLabel(item.lastMessageAt || item.createdAt))}</span>
+    </div>
+    <div class="conversation-preview">${escapeHTML(item.lastMessage || item.context?.title || 'Start a conversation')}</div>
+   </div>
+   ${item.unread?'<span class="unread-dot"></span>':''}
+  </button>`;
+ }).join('');
+ document.querySelectorAll('.conversation').forEach(button=>{
+  button.addEventListener('click',()=>openConversation(button.dataset.id));
+ });
+}
+function renderChatHead(item){
+ const name=otherName(item);
+ const context=item.context || {};
+ $('chatHead').innerHTML=`
+  <button class="small-btn mobile-menu" id="mobileBack">←</button>
+  <div class="avatar">${escapeHTML(initials(name))}</div>
+  <div class="chat-person">
+   <strong>${escapeHTML(name)}</strong>
+   <small>${escapeHTML(context.title || (context.type==='general'?'ARTVERSE CONNECT conversation':context.type+' discussion'))}</small>
+  </div>
+  <div class="chat-actions">
+   <button id="closeConversation" ${item.status==='closed'?'disabled':''}>${item.status==='closed'?'Closed':'Close chat'}</button>
+  </div>`;
+ $('mobileBack')?.addEventListener('click',()=> $('workspace').classList.remove('chat-open'));
+ $('closeConversation')?.addEventListener('click',closeConversation);
+ $('composer').classList.toggle('hidden',item.status!=='open');
+}
+function renderMessages(items){
+ if(!items.length){
+  $('messages').innerHTML='<div class="empty"><strong>Start the conversation</strong><p>Send a message to begin discussing the project, product, service or collaboration.</p></div>';
+  return;
+ }
+ $('messages').innerHTML=items.map(message=>{
+  const mine=message.senderId===currentUser.id;
+  const attachments=(message.attachments||[]).map(file=>
+   `<a href="${escapeHTML(file.url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(file.name || 'Open attachment')}</a>`
+  ).join('');
+  return `<div class="message-row ${mine?'mine':''}">
+   <div class="bubble">
+    ${escapeHTML(message.body).replace(/\n/g,'<br>')}
+    ${attachments?`<div class="message-attachments">${attachments}</div>`:''}
+    <div class="message-meta">${escapeHTML(timeLabel(message.createdAt))}${mine?(message.readAt?' · Read':' · Sent'):''}</div>
+   </div>
+  </div>`;
+ }).join('');
+ $('messages').scrollTop=$('messages').scrollHeight;
+}
+async function loadMessages(id){
+ const data=await request(`/messaging/conversations/${encodeURIComponent(id)}/messages?limit=100`);
+ renderMessages(data.messages || []);
+ await request(`/messaging/conversations/${encodeURIComponent(id)}/read`,{method:'PATCH',body:'{}'});
+ const item=conversations.find(x=>x.id===id);
+ if(item)item.unread=false;
+ renderConversations();
+}
+async function openConversation(id){
+ const item=conversations.find(x=>x.id===id);
+ if(!item)return;
+ activeConversation=item;
+ $('workspace').classList.add('chat-open');
+ renderConversations();
+ renderChatHead(item);
+ $('messages').innerHTML='<div class="empty">Loading messages...</div>';
+ try{
+  await loadMessages(id);
+ }catch(error){showNotice(error.message);}
+}
+async function loadConversations(){
+ const data=await request('/messaging/conversations');
+ conversations=data.conversations || [];
+ conversations.sort((a,b)=>new Date(b.lastMessageAt||b.createdAt)-new Date(a.lastMessageAt||a.createdAt));
+ renderConversations();
+}
+async function startFromLink(){
+ const params=new URLSearchParams(location.search);
+ const recipientId=params.get('recipientId');
+ if(!recipientId)return;
+ const contextType=params.get('contextType') || 'general';
+ const referenceId=params.get('referenceId') || '';
+ const title=params.get('title') || '';
+ const data=await request('/messaging/conversations',{
+  method:'POST',
+  body:JSON.stringify({
+   recipientId,
+   context:{type:contextType,referenceId,title}
+  })
+ });
+ await loadConversations();
+ if(data.conversation?.id)await openConversation(data.conversation.id);
+ const cleanURL=location.pathname;
+ history.replaceState({},'',cleanURL);
+}
+async function sendMessage(event){
+ event.preventDefault();
+ if(sending || !activeConversation)return;
+ const body=$('messageInput').value.trim();
+ if(!body)return;
+ sending=true;
+ $('sendButton').disabled=true;
+ try{
+  await request(`/messaging/conversations/${encodeURIComponent(activeConversation.id)}/messages`,{
+   method:'POST',
+   body:JSON.stringify({body,attachments:[]})
+  });
+  $('messageInput').value='';
+  await loadMessages(activeConversation.id);
+  await loadConversations();
+ }catch(error){showNotice(error.message);}
+ finally{
+  sending=false;
+  $('sendButton').disabled=false;
+ }
+}
+async function closeConversation(){
+ if(!activeConversation || !confirm('Close this conversation? No further messages can be sent.'))return;
+ try{
+  await request(`/messaging/conversations/${encodeURIComponent(activeConversation.id)}/close`,{
+   method:'PATCH',body:'{}'
+  });
+  activeConversation.status='closed';
+  renderChatHead(activeConversation);
+  showNotice('Conversation closed.');
+  await loadConversations();
+ }catch(error){showNotice(error.message);}
+}
+async function logout(){
+ try{await request('/auth/logout',{method:'POST',body:'{}'});}
+ finally{location.href='/customer/index.html';}
+}
+async function init(){
+ document.documentElement.dataset.theme=localStorage.getItem('artverse-theme') || 'dark';
+ $('themeButton').addEventListener('click',()=>{
+  const next=document.documentElement.dataset.theme==='light'?'dark':'light';
+  document.documentElement.dataset.theme=next;
+  localStorage.setItem('artverse-theme',next);
+ });
+ $('search').addEventListener('input',renderConversations);
+ $('composer').addEventListener('submit',sendMessage);
+ $('logout').addEventListener('click',event=>{event.preventDefault();logout();});
+
+
+ try{
+  const data=await request('/auth/me');
+  currentUser=data.user;
+  const roles=currentUser.roles || [];
+  $('accountRole').textContent=roles.includes('seller')?'SELLER INBOX':'CUSTOMER INBOX';
+  await loadConversations();
+  await startFromLink();
+ }catch(error){
+  showNotice(error.message);
+ }
+}
+init();
+</script>
+</body>
+</html>

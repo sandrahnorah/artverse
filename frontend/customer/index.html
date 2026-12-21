@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1020">
+<title>ARTVERSE GLOBAL | Your Creative World</title>
+<style>
+:root {
+  --bg:#0b1020;--panel:#141d32;--text:#f4f7ff;
+  --muted:#9ba9c2;--line:#26334c;--accent:#4388ff;
+  --orange:#ff873d;--field:#0e172a;
+}
+[data-theme="light"] {
+  --bg:#f4f7fc;--panel:#fff;--text:#142039;
+  --muted:#65738b;--line:#dce4f0;--accent:#2468db;
+  --orange:#e96b24;--field:#f5f7fb;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);
+font-family:Arial,sans-serif;min-height:100vh}
+header{height:76px;border-bottom:1px solid var(--line);
+display:flex;align-items:center;justify-content:space-between;
+padding:0 7%;gap:16px}
+.logo{font-size:20px;font-weight:900;letter-spacing:1px}
+.logo span{color:var(--orange)}
+button{cursor:pointer}
+.theme{background:var(--panel);border:1px solid var(--line);
+color:var(--text);padding:10px 14px;border-radius:10px}
+main{max-width:1100px;margin:auto;padding:55px 22px;
+display:grid;grid-template-columns:1fr 420px;gap:65px;align-items:center}
+.intro h1{font-size:clamp(38px,6vw,65px);line-height:1.05;margin:15px 0}
+.intro h1 span{color:var(--accent)}
+.intro p{color:var(--muted);line-height:1.8;max-width:520px}
+.eyebrow{color:var(--orange);font-weight:bold;letter-spacing:2px}
+.features{display:flex;flex-wrap:wrap;gap:10px;margin-top:25px}
+.features span{border:1px solid var(--line);padding:10px 13px;
+border-radius:30px;color:var(--muted);font-size:13px}
+.card{background:var(--panel);border:1px solid var(--line);
+border-radius:20px;padding:27px;box-shadow:0 20px 60px #0002}
+.tabs{display:grid;grid-template-columns:1fr 1fr;
+background:var(--field);padding:5px;border-radius:12px;margin-bottom:25px}
+.tabs button{border:0;background:transparent;color:var(--muted);
+padding:12px;border-radius:9px;font-weight:bold}
+.tabs button.active{background:var(--accent);color:white}
+h2{margin:0 0 8px;font-size:25px}
+.sub{color:var(--muted);font-size:14px;margin-bottom:22px}
+label{display:block;font-size:13px;margin:16px 0 7px;color:var(--muted)}
+input{width:100%;padding:14px;background:var(--field);
+border:1px solid var(--line);border-radius:10px;color:var(--text);
+outline:none}
+input:focus{border-color:var(--accent)}
+.submit{width:100%;padding:15px;margin-top:22px;border:0;
+border-radius:10px;background:var(--accent);color:white;
+font-weight:bold;font-size:15px}
+.submit:disabled{opacity:.6;cursor:wait}
+.message{font-size:13px;line-height:1.5;margin-top:15px}
+.hidden{display:none!important}
+footer{text-align:center;color:var(--muted);font-size:12px;
+padding:25px;border-top:1px solid var(--line)}
+@media(max-width:800px){
+main{grid-template-columns:1fr;gap:30px;padding-top:35px}
+.intro h1{font-size:43px}
+.card{max-width:480px;width:100%;margin:auto}
+header{padding:0 5%}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">ARTVERSE <span>GLOBAL</span></div>
+  <button class="theme" id="themeButton">☀ / ☾ Theme</button>
+</header>
+
+<main>
+<section class="intro">
+  <div class="eyebrow">WHERE IMAGINATION BECOMES CREATION</div>
+  <h1>Your ideas.<br>Your world.<br><span>Your ARTVERSE.</span></h1>
+  <p>Discover a global creative ecosystem for artists, designers,
+  students, instructors, creative businesses and innovators.</p>
+  <div class="features">
+    <span>Creative Studio</span><span>ARTVERSE AI</span>
+    <span>Academy</span><span>Marketplace</span>
+    <span>Global Gallery</span><span>Community</span>
+  </div>
+</section>
+
+<section class="card">
+  <div class="tabs">
+    <button class="active" id="loginTab">Sign in</button>
+    <button id="registerTab">Create account</button>
+  </div>
+
+  <form id="loginForm">
+    <h2>Welcome back.</h2>
+    <div class="sub">Continue where your creativity left off.</div>
+    <label>Email address</label>
+    <input name="email" type="email" autocomplete="email" required>
+    <label>Password</label>
+    <input name="password" type="password" autocomplete="current-password" required>
+    <button class="submit">Sign in to ARTVERSE</button>
+  </form>
+
+  <form id="registerForm" class="hidden">
+    <h2>Join ARTVERSE.</h2>
+    <div class="sub">Create your global creative account.</div>
+    <label>Display name</label>
+    <input name="displayName" minlength="2" maxlength="100" required autocomplete="name">
+    <label>Email address</label>
+    <input name="email" type="email" required autocomplete="email">
+    <label>Password</label>
+    <input name="password" type="password" minlength="10" maxlength="128" required autocomplete="new-password">
+    <button class="submit">Create my account</button>
+  </form>
+  <div id="message" class="message" role="status"></div>
+</section>
+</main>
+
+<footer>© 2026 ARTVERSE GLOBAL · Where imagination becomes creation.</footer>
+
+<script>
+const API = `${location.protocol}//${location.hostname}:5001/api/v1/auth`;
+const loginForm = document.getElementById('loginForm');
+const registerForm = document.getElementById('registerForm');
+const message = document.getElementById('message');
+const loginTab = document.getElementById('loginTab');
+const registerTab = document.getElementById('registerTab');
+
+function showTab(register) {
+  loginForm.classList.toggle('hidden', register);
+  registerForm.classList.toggle('hidden', !register);
+  loginTab.classList.toggle('active', !register);
+  registerTab.classList.toggle('active', register);
+  message.textContent = '';
+}
+loginTab.onclick = () => showTab(false);
+registerTab.onclick = () => showTab(true);
+
+document.getElementById('themeButton').onclick = () => {
+  const light = document.documentElement.dataset.theme !== 'light';
+  document.documentElement.dataset.theme = light ? 'light' : 'dark';
+  localStorage.setItem('artverse-theme', light ? 'light' : 'dark');
+};
+document.documentElement.dataset.theme =
+  localStorage.getItem('artverse-theme') || 'dark';
+
+async function submitAuth(form, endpoint) {
+  const button = form.querySelector('button[type="submit"]') || form.querySelector('.submit');
+  button.disabled = true;
+  message.textContent = 'Please wait...';
+  try {
+    const payload = Object.fromEntries(new FormData(form).entries());
+    const response = await fetch(API + endpoint, {
+      method:'POST',
+      credentials:'include',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify(payload)
+    });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(data.message || data.error || 'Authentication failed.');
+    message.textContent = data.message || 'Success. Your account is ready.';
+    if (endpoint === '/login') {
+      window.location.href = '/customer/dashboard.html';
+    } else {
+      showTab(false);
+      message.textContent = 'Account created. You can now sign in.';
+    }
+  } catch (error) {
+    message.textContent = error.message || 'Unable to connect to ARTVERSE.';
+  } finally {
+    button.disabled = false;
+  }
+}
+loginForm.addEventListener('submit', event => {
+  event.preventDefault();
+  submitAuth(loginForm, '/login');
+});
+registerForm.addEventListener('submit', event => {
+  event.preventDefault();
+  submitAuth(registerForm, '/register');
+});
+</script>
+</body>
+</html>

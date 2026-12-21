@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1020">
+<title>My Workspace | ARTVERSE GLOBAL</title>
+<style>
+:root {
+ --bg:#0b1020;--panel:#141d32;--panel2:#101a2e;
+ --text:#f4f7ff;--muted:#9ba9c2;--line:#26334c;
+ --blue:#4388ff;--orange:#ff873d;
+}
+[data-theme="light"] {
+ --bg:#f4f7fc;--panel:#fff;--panel2:#edf2fa;
+ --text:#142039;--muted:#65738b;--line:#dce4f0;
+ --blue:#2468db;--orange:#e96b24;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+button,a{font:inherit}
+a{text-decoration:none;color:inherit}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:245px;background:var(--panel2);border-right:1px solid var(--line);
+ padding:25px 17px;position:fixed;inset:0 auto 0 0;overflow-y:auto}
+.logo{font-size:19px;font-weight:900;letter-spacing:1px;padding:5px 9px 30px}
+.logo span{color:var(--orange)}
+.section-label{font-size:10px;letter-spacing:2px;color:var(--muted);
+ padding:17px 10px 8px}
+.nav a{display:flex;gap:12px;align-items:center;padding:12px 11px;
+ border-radius:9px;color:var(--muted);font-size:14px;margin:3px 0}
+.nav a:hover,.nav a.active{background:var(--panel);color:var(--text)}
+.nav a.active{border-left:3px solid var(--blue)}
+.sidebar-bottom{margin-top:35px;border-top:1px solid var(--line);padding-top:15px}
+.main{margin-left:245px;width:calc(100% - 245px);padding:27px 35px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:15px;
+ border-bottom:1px solid var(--line);padding-bottom:20px}
+.top-actions{display:flex;gap:9px;align-items:center}
+.small-btn{background:var(--panel);border:1px solid var(--line);
+ color:var(--text);padding:10px 13px;border-radius:9px;cursor:pointer}
+.profile{display:flex;align-items:center;gap:10px}
+.avatar{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;
+ background:var(--blue);color:white;font-weight:bold}
+.muted{color:var(--muted)}
+.welcome{padding:35px 0 27px}
+.eyebrow{font-size:11px;letter-spacing:2px;color:var(--orange);font-weight:bold}
+h1{font-size:clamp(27px,4vw,39px);margin:10px 0}
+.welcome p{color:var(--muted);line-height:1.7}
+.hero{background:linear-gradient(115deg,#173d79,#172642 65%,#33243b);
+ border:1px solid #34517b;border-radius:17px;padding:27px;margin:20px 0 30px}
+.hero h2{font-size:25px;margin:0 0 9px}
+.hero p{color:#d3def0;line-height:1.6;max-width:650px}
+.hero a{display:inline-block;background:white;color:#17345f;
+ padding:11px 15px;border-radius:9px;font-weight:bold;font-size:13px;margin-top:8px}
+.section-head{display:flex;justify-content:space-between;align-items:center;
+ gap:12px;margin:28px 0 15px}
+.section-head h2{font-size:19px;margin:0}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);
+ border-radius:14px;padding:19px;min-height:155px}
+.card .symbol{font-size:25px}
+.card h3{font-size:16px;margin:15px 0 7px}
+.card p{font-size:13px;color:var(--muted);line-height:1.6;margin:0}
+.card a{display:inline-block;color:var(--blue);font-size:12px;
+ font-weight:bold;margin-top:14px}
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.info{background:var(--panel);border:1px solid var(--line);
+ border-radius:13px;padding:19px}
+.info h3{font-size:15px;margin:0 0 10px}
+.info p{font-size:13px;line-height:1.6;color:var(--muted)}
+.status{font-size:12px;color:var(--muted)}
+.loading{padding:80px 20px;text-align:center;color:var(--muted)}
+.error{max-width:550px;margin:80px auto;text-align:center;padding:25px}
+.error button{background:var(--blue);color:white;border:0;padding:12px 18px;
+ border-radius:9px;cursor:pointer}
+footer{padding:30px 0;color:var(--muted);font-size:12px}
+.mobile-menu{display:none}
+@media(max-width:900px){
+ .sidebar{width:205px}.main{margin-left:205px;width:calc(100% - 205px);padding:22px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:650px){
+ .sidebar{display:none}.main{margin:0;width:100%;padding:17px}
+ .mobile-menu{display:inline-block}.topbar{flex-wrap:wrap}
+ .grid{grid-template-columns:1fr 1fr;gap:9px}
+ .card{padding:14px;min-height:165px}
+ .info-grid{grid-template-columns:1fr}
+ .hero{padding:21px}
+}
+
+/* ARTVERSE navigation upgrade */
+.sidebar {
+ z-index:30;width:255px;transition:width .22s ease,transform .22s ease;
+ padding:22px 15px;
+}
+.sidebar .logo {white-space:nowrap;font-size:18px;padding-bottom:23px}
+.nav a {gap:12px;min-height:41px}
+.nav a b {width:20px;flex:0 0 20px;text-align:center;font-size:16px}
+.nav a small {margin-left:auto;font-size:8px;letter-spacing:.5px;color:var(--muted)}
+.nav a.planned-link {opacity:.72;cursor:default}
+.nav a.planned-link:hover {background:transparent}
+.sidebar-bottom {margin-top:22px}
+.main {margin-left:255px;width:calc(100% - 255px);transition:margin .22s ease,width .22s ease}
+.menu-toggle {display:inline-flex;align-items:center;justify-content:center;min-width:42px}
+.topbar {justify-content:flex-start}
+.topbar > .muted {margin-right:auto}
+.drawer-backdrop {display:none}
+body.sidebar-collapsed .sidebar {width:78px}
+body.sidebar-collapsed .main {margin-left:78px;width:calc(100% - 78px)}
+body.sidebar-collapsed .sidebar .logo {font-size:0;overflow:hidden}
+body.sidebar-collapsed .sidebar .logo:first-letter {font-size:18px}
+body.sidebar-collapsed .sidebar .section-label,
+body.sidebar-collapsed .sidebar .nav-text,
+body.sidebar-collapsed .sidebar .nav small {display:none}
+body.sidebar-collapsed .sidebar .nav a {justify-content:center;padding:12px 5px}
+body.sidebar-collapsed .sidebar .nav a b {font-size:19px}
+@media(max-width:900px) and (min-width:651px) {
+ .sidebar {width:220px}
+ .main {margin-left:220px;width:calc(100% - 220px)}
+ body.sidebar-collapsed .main {margin-left:78px;width:calc(100% - 78px)}
+}
+@media(max-width:650px) {
+ .sidebar,.sidebar-collapsed .sidebar {
+  display:block;position:fixed;inset:0 auto 0 0;width:min(290px,85vw);
+  transform:translateX(-105%);transition:transform .25s ease;
+  box-shadow:12px 0 35px rgba(0,0,0,.25);
+ }
+ body.mobile-sidebar-open .sidebar {transform:translateX(0)}
+ body.sidebar-collapsed .sidebar .section-label,
+ body.sidebar-collapsed .sidebar .nav-text,
+ body.sidebar-collapsed .sidebar .nav small {display:block}
+ body.sidebar-collapsed .sidebar .nav a {justify-content:flex-start;padding:12px 11px}
+ body.sidebar-collapsed .sidebar .nav a b {font-size:16px}
+ .main,.sidebar-collapsed .main {margin:0;width:100%;padding:17px}
+ .drawer-backdrop {position:fixed;inset:0;background:rgba(0,0,0,.58);z-index:29}
+ body.mobile-sidebar-open .drawer-backdrop {display:block}
+ .menu-toggle {display:inline-flex}
+}
+\n</style>
+</head>
+<body>
+<div id="app">
+ <div class="loading">Checking your ARTVERSE session...</div>
+</div>
+
+<script>
+const API = `${location.protocol}//${location.hostname}:5001/api/v1`;
+
+const divisions = [
+ {icon:'🎨',name:'ARTVERSE STUDIO',desc:'Create, design, edit and manage your creative projects.',url:'/customer/studio.html'},
+ {icon:'🤖',name:'ARTVERSE AI',desc:'Explore AI-assisted creative tools and design concepts.',url:'/ai.html'},
+ {icon:'🎓',name:'ARTVERSE ACADEMY',desc:'Learn creative skills through courses and workshops.',url:'/academy.html'},
+ {icon:'🛍️',name:'ARTVERSE MARKET',desc:'Discover creative products, services and digital assets.',url:'/market.html'},
+ {icon:'🖼️',name:'ARTVERSE GALLERY',desc:'Showcase your portfolio and explore creative work.',url:'/gallery.html'},
+ {icon:'🌍',name:'ARTVERSE CONNECT',desc:'Connect, collaborate and grow with other creators.',url:'/connect.html'},
+ {icon:'💼',name:'ARTVERSE PRO',desc:'Manage clients, proposals and creative business work.',url:'/pro.html'},
+ {icon:'🔬',name:'ARTVERSE RESEARCH',desc:'Explore creative technology and design innovation.',url:'/research.html'}
+];
+
+function escapeHTML(value) {
+ return String(value ?? '').replace(/[&<>"']/g, char => ({
+  '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+ }[char]));
+}
+
+function getUser(data) {
+ return data.user || data.account || data.data?.user || data.data || data;
+}
+
+function renderDashboard(user) {
+ const name = user.displayName || user.name || 'Creator';
+ const email = user.email || '';
+ const roles = Array.isArray(user.roles) ? user.roles : [];
+ const initials = name.trim().split(/\s+/).slice(0,2)
+  .map(part => part[0]).join('').toUpperCase();
+
+ document.getElementById('app').innerHTML = `
+ <div class="layout">
+
+  <aside class="sidebar" id="sidebar">
+   <div class="logo">ARTVERSE <span>GLOBAL</span></div>
+
+   <div class="section-label">WORKSPACE</div>
+   <nav class="nav">
+    <a class="active" href="/customer/dashboard.html"><b>▦</b><span class="nav-text">Overview</span></a>
+    <a href="/customer/profile.html"><b>◉</b><span class="nav-text">My Profile</span></a>
+    <a href="/customer/portfolio.html"><b>▧</b><span class="nav-text">My Projects</span></a>
+    <a href="/customer/portfolio.html"><b>▤</b><span class="nav-text">My Portfolio</span></a>
+    <a href="/explore.html"><b>⌕</b><span class="nav-text">Explore</span></a>
+    <a href="/gallery.html"><b>▣</b><span class="nav-text">Discover Gallery</span></a>
+    <a href="/customer/messages.html"><b>✉</b><span class="nav-text">Messages</span></a>
+    <a href="/customer/notifications.html"><b>♢</b><span class="nav-text">Notifications</span></a>
+   </nav>
+
+   <div class="section-label">CREATIVE DIVISIONS</div>
+   <nav class="nav division-nav">
+    <a href="/customer/studio.html"><b>✎</b><span class="nav-text">ARTVERSE Studio</span></a>
+    <a href="/ai.html"><b>✧</b><span class="nav-text">ARTVERSE AI</span></a>
+    <a href="/academy.html"><b>▤</b><span class="nav-text">ARTVERSE Academy</span></a>
+    <a href="/market.html"><b>◇</b><span class="nav-text">ARTVERSE Market</span></a>
+    <a href="/gallery.html"><b>▧</b><span class="nav-text">ARTVERSE Gallery</span></a>
+    <a href="/connect.html"><b>◎</b><span class="nav-text">ARTVERSE Connect</span></a>
+    <a href="/pro.html"><b>▣</b><span class="nav-text">ARTVERSE Pro</span></a>
+    <a href="/research.html"><b>⌬</b><span class="nav-text">ARTVERSE Research</span></a>
+   </nav>
+
+   <div class="section-label">ACCOUNT</div>
+   <nav class="nav sidebar-bottom">
+    <a href="/about.html"><b>ⓘ</b><span class="nav-text">About ARTVERSE</span></a>
+    <a href="#" class="planned-link"><b>⚙</b><span class="nav-text">Settings</span><small>SOON</small></a>
+    <a href="#" id="logoutSide"><b>↪</b><span class="nav-text">Sign out</span></a>
+   </nav>
+  </aside>
+
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <main class="main">
+   <div class="topbar">
+    <button class="small-btn menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+    <div class="muted">My creative workspace</div>
+    <div class="top-actions">
+     <button class="small-btn" id="themeButton">☀ / ☾</button>
+     <div class="profile">
+      <div class="avatar">${escapeHTML(initials || 'C')}</div>
+      <div>
+       <div style="font-size:13px;font-weight:bold">${escapeHTML(name)}</div>
+       <div class="status">ARTVERSE member</div>
+      </div>
+     </div>
+    </div>
+   </div>
+
+   <section class="welcome">
+    <div class="eyebrow">YOUR CREATIVE SPACE</div>
+    <h1>Welcome, ${escapeHTML(name)}.</h1>
+    <p>Your ideas deserve a place to grow. This is your starting point.</p>
+   </section>
+
+   <section class="hero">
+    <h2>Where imagination becomes creation.</h2>
+    <p>Explore creative tools, build your portfolio, learn new skills
+    and connect with a global community of creators.</p>
+    <a href="/explore.html">Explore ARTVERSE →</a>
+   </section>
+
+   <div class="section-head">
+    <h2>Your creative divisions</h2>
+    <span class="status">8 divisions</span>
+   </div>
+   <section class="grid">
+    ${divisions.map(item => `
+     <article class="card">
+      <div class="symbol">${item.icon}</div>
+      <h3>${item.name}</h3>
+      <p>${item.desc}</p>
+      <a href="${item.url}">Explore division →</a>
+     </article>`).join('')}
+   </section>
+
+   <div class="section-head"><h2>Your account</h2></div>
+   <section class="info-grid">
+    <article class="info">
+     <h3>Account identity</h3>
+     <p><strong>${escapeHTML(name)}</strong><br>${escapeHTML(email)}</p>
+     <p>Roles: ${escapeHTML(roles.join(', ') || 'member')}</p>
+     <span class="status">Account status: ${escapeHTML(user.status || 'active')}</span>
+    </article>
+    <article class="info">
+     <h3>Your activity</h3>
+      <p>Your projects and production tasks are managed in ARTVERSE Studio, connected to your existing portfolio.</p>
+      <a href="/customer/studio.html" style="color:var(--blue);font-size:12px;font-weight:bold">Open Studio →</a>
+    </article>
+   </section>
+   <footer>© 2026 ARTVERSE GLOBAL · Where imagination becomes creation.</footer>
+  </main>
+ </div>`;
+
+ document.getElementById('themeButton').onclick = toggleTheme;
+ document.getElementById('logoutSide').onclick = logout;
+
+ const menuToggle = document.getElementById('menuToggle');
+ const backdrop = document.getElementById('drawerBackdrop');
+
+ menuToggle.onclick = () => {
+  if (window.matchMedia('(max-width: 650px)').matches) {
+   document.body.classList.toggle('mobile-sidebar-open');
+  } else {
+   document.body.classList.toggle('sidebar-collapsed');
+   localStorage.setItem(
+    'artverse-sidebar-collapsed',
+    document.body.classList.contains('sidebar-collapsed') ? 'yes' : 'no'
+   );
+  }
+ };
+
+ backdrop.onclick = () => document.body.classList.remove('mobile-sidebar-open');
+
+ document.querySelectorAll('.planned-link').forEach(link => {
+  link.addEventListener('click', event => event.preventDefault());
+ });
+
+ document.querySelectorAll('.sidebar a:not(.planned-link)').forEach(link => {
+  link.addEventListener('click', () => {
+   document.body.classList.remove('mobile-sidebar-open');
+  });
+ });
+
+ if (localStorage.getItem('artverse-sidebar-collapsed') === 'yes' &&
+     !window.matchMedia('(max-width: 650px)').matches) {
+  document.body.classList.add('sidebar-collapsed');
+ }
+}
+
+function toggleTheme() {
+ const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+ document.documentElement.dataset.theme = next;
+ localStorage.setItem('artverse-theme', next);
+}
+
+async function logout(event) {
+ if (event) event.preventDefault();
+ try {
+  await fetch(API + '/auth/logout', {
+   method:'POST',credentials:'include'
+  });
+ } catch {}
+ location.href = '/customer/';
+}
+
+async function checkSession() {
+ document.documentElement.dataset.theme =
+  localStorage.getItem('artverse-theme') || 'dark';
+
+ try {
+  const response = await fetch(API + '/auth/me', {
+   credentials:'include',
+   headers:{'Accept':'application/json'}
+  });
+
+  if (!response.ok) {
+   location.replace('/customer/');
+   return;
+  }
+
+  const data = await response.json();
+  const user = getUser(data);
+
+  if (!user || (!user.email && !user.displayName)) {
+   throw new Error('The session response did not contain a user profile.');
+  }
+
+  renderDashboard(user);
+ } catch (error) {
+  document.getElementById('app').innerHTML = `
+   <div class="error">
+    <h2>Workspace unavailable</h2>
+    <p class="muted">${escapeHTML(error.message)}</p>
+    <p class="muted">Check that the ARTVERSE backend is running and that its CORS configuration allows this frontend origin.</p>
+    <button onclick="location.reload()">Try again</button>
+    <p><a href="/customer/" style="color:var(--blue)">Return to sign in</a></p>
+   </div>`;
+ }
+}
+
+checkSession();
+</script>
+</body>
+</html>

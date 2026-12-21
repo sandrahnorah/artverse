@@ -1,0 +1,137 @@
+:root {
+  --av-navy:#101b31;
+  --av-navy2:#192b49;
+  --av-blue:#397cf6;
+  --av-orange:#ff8a45;
+  --av-text:#182338;
+  --av-muted:#718096;
+  --av-bg:#f5f7fb;
+  --av-white:#fff;
+  --av-border:#e8edf4;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  background:var(--av-bg);color:var(--av-text);line-height:1.65;
+}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+.av-container{width:min(1160px,92%);margin:auto}
+.av-nav{
+  height:76px;background:white;border-bottom:1px solid var(--av-border);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 max(4%,calc((100% - 1160px)/2));
+  position:sticky;top:0;z-index:100;
+}
+.av-brand{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:950;letter-spacing:-.7px}
+.av-mark{
+  width:39px;height:39px;border-radius:12px;background:linear-gradient(135deg,#397cf6,#7655e9);
+  display:grid;place-items:center;color:white;font-size:21px;
+}
+.av-brand em{font-style:normal;color:var(--av-blue)}
+.av-links{display:flex;align-items:center;gap:23px}
+.av-links a{font-size:12px;font-weight:750;color:#56647a}
+.av-links a:hover,.av-links a.active{color:var(--av-blue)}
+.av-nav-actions{display:flex;align-items:center;gap:10px}
+.av-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:12px 19px;border-radius:9px;font-size:12px;font-weight:800;border:1px solid transparent;
+}
+.av-btn-primary{background:var(--av-blue);color:white}
+.av-btn-primary:hover{background:#2868dc}
+.av-btn-outline{border-color:var(--av-border);background:white}
+.av-btn-light{background:white;color:var(--av-navy)}
+.av-menu{display:none;border:0;background:none;font-size:25px;color:var(--av-navy)}
+.av-page-hero{
+  background:var(--av-navy);color:white;padding:90px 0 85px;
+  position:relative;overflow:hidden;
+}
+.av-page-hero:after{
+  content:"";position:absolute;width:440px;height:440px;border-radius:50%;
+  background:#397cf6;filter:blur(140px);opacity:.24;right:-100px;top:-260px;
+}
+.av-hero-content{position:relative;z-index:1;max-width:850px}
+.av-kicker{
+  color:#a9c7ff;text-transform:uppercase;font-size:11px;
+  letter-spacing:2.3px;font-weight:900;margin-bottom:17px;
+}
+.av-page-hero h1{font-size:clamp(39px,6vw,65px);line-height:1.08;letter-spacing:-2.5px;max-width:850px}
+.av-gradient{
+  background:linear-gradient(90deg,#83b4ff,#ffad78);
+  color:transparent;background-clip:text;-webkit-background-clip:text;
+}
+.av-page-hero p{color:#bfcbdd;max-width:690px;font-size:15px;margin:22px 0 27px}
+.av-hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+.av-section{padding:76px 0}
+.av-section-white{background:white;border-block:1px solid var(--av-border)}
+.av-section-heading{margin-bottom:32px}
+.av-section-heading small{color:var(--av-blue);font-weight:900;letter-spacing:2px;text-transform:uppercase;font-size:10px}
+.av-section-heading h2{font-size:clamp(26px,4vw,38px);letter-spacing:-1.2px;margin:8px 0}
+.av-section-heading p{font-size:13px;color:var(--av-muted);max-width:680px}
+.av-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.av-card{
+  background:white;border:1px solid var(--av-border);border-radius:15px;padding:24px;
+  transition:.2s;min-height:180px;
+}
+.av-card:hover{transform:translateY(-3px);border-color:#b9cdf5;box-shadow:0 14px 35px #1727430d}
+.av-card-icon{
+  width:44px;height:44px;border-radius:12px;background:#edf3ff;
+  display:grid;place-items:center;font-size:21px;margin-bottom:17px;
+}
+.av-card h3{font-size:16px;margin-bottom:7px}
+.av-card p{font-size:12px;color:var(--av-muted);line-height:1.75}
+.av-card a{display:inline-block;color:var(--av-blue);font-size:11px;font-weight:850;margin-top:15px}
+.av-split{display:grid;grid-template-columns:1fr 1fr;gap:45px;align-items:center}
+.av-dark-panel{background:var(--av-navy);color:white;padding:35px;border-radius:18px}
+.av-dark-panel h2{font-size:29px;line-height:1.2;margin:12px 0}
+.av-dark-panel p{color:#bdc9dc;font-size:13px}
+.av-list{display:grid;gap:20px}
+.av-list-item{display:flex;gap:14px}
+.av-list-number{
+  flex-shrink:0;width:35px;height:35px;border-radius:10px;
+  background:#eaf1ff;color:var(--av-blue);display:grid;place-items:center;font-weight:900;font-size:12px;
+}
+.av-list-item h3{font-size:14px;margin-bottom:3px}
+.av-list-item p{font-size:12px;color:var(--av-muted)}
+.av-cta{
+  padding:52px 30px;background:var(--av-navy);color:white;
+  border-radius:20px;text-align:center;
+}
+.av-cta h2{font-size:clamp(27px,4vw,40px);line-height:1.2}
+.av-cta p{color:#bdc9dc;font-size:13px;max-width:620px;margin:13px auto 23px}
+.av-footer{background:#0b1527;color:white;padding:37px 0;margin-top:65px}
+.av-footer-inner{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+.av-footer p{font-size:11px;color:#9eacc1}
+.av-footer-links{display:flex;gap:17px;flex-wrap:wrap}
+.av-footer-links a{font-size:11px;color:#bdc9dc}
+.av-footer-links a:hover{color:white}
+.av-breadcrumb{font-size:11px;color:#a8b9d1;margin-bottom:16px}
+.av-breadcrumb a{color:#fff}
+.av-status{
+  display:inline-block;background:#eaf1ff;color:#285fca;padding:5px 9px;
+  border-radius:30px;font-size:9px;font-weight:900;letter-spacing:.8px;text-transform:uppercase;
+}
+@media(max-width:900px){
+  .av-links{display:none}
+  .av-links.open{
+    display:flex;position:absolute;top:76px;left:0;right:0;background:white;
+    padding:22px 5%;flex-direction:column;align-items:flex-start;
+    border-bottom:1px solid var(--av-border);
+  }
+  .av-menu{display:block}
+  .av-nav-actions .av-btn-outline{display:none}
+  .av-grid{grid-template-columns:repeat(2,1fr)}
+  .av-split{grid-template-columns:1fr;gap:25px}
+}
+@media(max-width:520px){
+  .av-nav{height:67px}
+  .av-brand{font-size:15px}
+  .av-links.open{top:67px}
+  .av-page-hero{padding:67px 0}
+  .av-page-hero h1{letter-spacing:-1.7px}
+  .av-section{padding:57px 0}
+  .av-grid{grid-template-columns:1fr}
+  .av-card{min-height:auto}
+  .av-cta{padding:39px 20px}
+}

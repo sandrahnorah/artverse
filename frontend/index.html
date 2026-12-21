@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101b31">
+<meta name="description" content="ARTVERSE GLOBAL is a global creative ecosystem for artists, designers, students and creative businesses.">
+<title>ARTVERSE GLOBAL | Where Imagination Becomes Creation</title>
+<link rel="icon" type="image/svg+xml" href="/shared/favicon.svg">
+
+<style>
+:root {
+  --navy:#101b31;
+  --navy2:#172743;
+  --blue:#397cf6;
+  --orange:#ff8a45;
+  --text:#172033;
+  --muted:#718096;
+  --surface:#ffffff;
+  --background:#f5f7fb;
+  --border:#e8edf4;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:Inter,system-ui,-apple-system,sans-serif;
+  background:var(--background);
+  color:var(--text);
+  line-height:1.6;
+}
+a{text-decoration:none;color:inherit}
+button{font:inherit;cursor:pointer}
+.container{width:min(1160px,92%);margin:auto}
+
+nav{
+  height:76px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  background:#fff;
+  border-bottom:1px solid var(--border);
+  position:sticky;
+  top:0;
+  z-index:20;
+  padding:0 max(4%,calc((100% - 1160px)/2));
+}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:11px;
+  font-size:19px;
+  font-weight:900;
+  letter-spacing:-.7px;
+}
+.brand-mark{
+  width:38px;height:38px;border-radius:12px;
+  display:grid;place-items:center;
+  color:white;font-weight:900;
+  background:linear-gradient(135deg,var(--blue),#7655e9);
+}
+.brand span:last-child{color:var(--blue)}
+.nav-links{display:flex;align-items:center;gap:26px}
+.nav-links a{font-size:13px;font-weight:650;color:#536176}
+.nav-links a:hover{color:var(--blue)}
+.nav-actions{display:flex;gap:10px;align-items:center}
+.btn{
+  border:0;border-radius:9px;padding:11px 18px;
+  font-size:13px;font-weight:750;display:inline-flex;
+  align-items:center;justify-content:center;gap:8px;
+}
+.btn-outline{background:white;border:1px solid var(--border);color:var(--text)}
+.btn-primary{background:var(--blue);color:white}
+.btn-primary:hover{background:#2867dc}
+.mobile-menu{display:none;background:none;border:0;font-size:25px}
+
+.hero{
+  background:var(--navy);
+  color:white;
+  overflow:hidden;
+  position:relative;
+}
+.hero:before{
+  content:"";position:absolute;width:550px;height:550px;
+  border-radius:50%;background:#397cf6;
+  filter:blur(150px);opacity:.19;
+  top:-300px;right:-100px;
+}
+.hero-inner{
+  min-height:540px;padding:95px 0 85px;
+  display:grid;grid-template-columns:1.2fr .8fr;
+  align-items:center;gap:50px;position:relative;
+}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:9px;
+  color:#a9c7ff;font-size:11px;font-weight:800;
+  letter-spacing:2px;text-transform:uppercase;
+  margin-bottom:22px;
+}
+.eyebrow:before{content:"";width:24px;height:2px;background:var(--orange)}
+h1{
+  font-size:clamp(43px,6vw,70px);
+  line-height:1.06;letter-spacing:-3px;
+  max-width:700px;
+}
+.gradient-text{
+  background:linear-gradient(90deg,#7eafff,#ffad78);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero-description{
+  color:#b8c5d9;font-size:16px;
+  max-width:550px;margin:24px 0 30px;
+}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+.hero-actions .btn{padding:14px 21px}
+.btn-light{background:white;color:var(--navy)}
+.btn-ghost{background:#ffffff12;color:white;border:1px solid #ffffff35}
+.hero-note{color:#94a5bf;font-size:11px;margin-top:24px}
+
+.visual{
+  position:relative;min-height:330px;
+  display:grid;place-items:center;
+}
+.art-card{
+  width:min(340px,100%);height:350px;
+  border:1px solid #ffffff26;border-radius:24px;
+  background:linear-gradient(145deg,#263e65,#172641);
+  padding:24px;position:relative;overflow:hidden;
+  box-shadow:0 30px 80px #0005;
+}
+.art-card:before{
+  content:"";position:absolute;width:230px;height:230px;
+  background:linear-gradient(135deg,#4b8dff,#a15cf5,#ff965f);
+  border-radius:42% 58% 63% 37% / 42% 43% 57% 58%;
+  top:55px;left:55px;transform:rotate(-25deg);
+  filter:drop-shadow(0 20px 30px #0005);
+}
+.art-card:after{
+  content:"";position:absolute;width:125px;height:125px;
+  border:2px solid #ffffff90;border-radius:50%;
+  top:90px;left:115px;
+}
+.art-card-label{position:absolute;bottom:22px;left:24px;z-index:2}
+.art-card-label small{color:#b7c7df;letter-spacing:2px;font-size:9px}
+.art-card-label strong{display:block;font-size:20px}
+.floating-tag{
+  position:absolute;background:white;color:var(--text);
+  padding:12px 17px;border-radius:12px;
+  font-size:12px;font-weight:800;
+  box-shadow:0 12px 35px #0003;
+}
+.tag-one{top:35px;right:-5px}
+.tag-two{bottom:30px;left:-15px}
+
+.section{padding:85px 0}
+.section-heading{text-align:center;margin-bottom:42px}
+.section-heading small{
+  color:var(--blue);font-size:11px;
+  font-weight:850;letter-spacing:2px;text-transform:uppercase;
+}
+.section-heading h2{
+  font-size:clamp(29px,4vw,42px);
+  letter-spacing:-1.5px;margin:9px 0;
+}
+.section-heading p{color:var(--muted);font-size:14px}
+.division-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:17px;
+}
+.division{
+  background:white;border:1px solid var(--border);
+  padding:24px;border-radius:15px;min-height:190px;
+  transition:.2s;
+}
+.division:hover{
+  transform:translateY(-4px);
+  border-color:#b9cefa;box-shadow:0 15px 35px #1727430c;
+}
+.division-icon{
+  width:43px;height:43px;border-radius:12px;
+  display:grid;place-items:center;font-size:20px;
+  background:#edf3ff;margin-bottom:18px;
+}
+.division h3{font-size:16px;margin-bottom:7px}
+.division p{font-size:12px;color:var(--muted);line-height:1.7}
+
+.feature{
+  background:white;border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+}
+.feature-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  align-items:center;gap:65px;
+}
+.feature-panel{
+  background:var(--navy);color:white;border-radius:20px;
+  padding:35px;min-height:290px;
+}
+.feature-panel h3{font-size:27px;line-height:1.2;margin:12px 0}
+.feature-panel p{color:#bac9df;font-size:13px}
+.feature-list{display:grid;gap:20px}
+.feature-item{display:flex;gap:15px}
+.feature-item .number{
+  color:var(--blue);font-size:13px;font-weight:900;
+  background:#eaf1ff;width:34px;height:34px;
+  border-radius:10px;display:grid;place-items:center;flex-shrink:0;
+}
+.feature-item h3{font-size:15px;margin-bottom:3px}
+.feature-item p{font-size:12px;color:var(--muted)}
+
+.cta{
+  background:var(--navy);color:white;
+  border-radius:20px;padding:55px 30px;text-align:center;
+}
+.cta h2{font-size:clamp(28px,4vw,40px);letter-spacing:-1px}
+.cta p{color:#b8c5d9;margin:12px auto 25px;max-width:560px;font-size:14px}
+
+footer{background:#0c1629;color:white;padding:35px 0;margin-top:80px}
+.footer-inner{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer p{font-size:11px;color:#9cabc1}
+
+@media(max-width:850px){
+ .nav-links{display:none}
+ .nav-actions .btn-outline{display:none}
+ .mobile-menu{display:block}
+ .nav-links.open{
+   display:flex;position:absolute;top:76px;left:0;right:0;
+   background:white;padding:22px;flex-direction:column;
+   align-items:flex-start;border-bottom:1px solid var(--border);
+ }
+ .hero-inner{grid-template-columns:1fr;padding:75px 0;gap:20px}
+ .visual{min-height:300px}
+ .division-grid{grid-template-columns:repeat(2,1fr)}
+ .feature-grid{grid-template-columns:1fr;gap:30px}
+}
+@media(max-width:480px){
+ nav{height:66px}
+ .brand{font-size:16px}
+ .hero-inner{padding:65px 0}
+ h1{letter-spacing:-2px}
+ .division-grid{gap:10px}
+ .division{padding:17px;min-height:185px}
+ .section{padding:65px 0}
+ .tag-one{right:0}
+ .tag-two{left:0}
+}
+</style>
+</head>
+
+<body>
+<nav>
+  <a class="brand" href="/">
+    <span class="brand-mark">A</span>
+    <span>ARTVERSE <span>GLOBAL</span></span>
+  </a>
+
+  <div class="nav-links" id="navLinks">
+    <a href="#divisions">Explore</a>
+    <a href="#technology">Technology</a>
+    <a href="#about">About</a>
+  </div>
+
+  <div class="nav-actions">
+    <a class="btn btn-outline" href="/customer/">Sign in</a>
+    <a class="btn btn-primary" href="/customer/">Get started</a>
+  </div>
+  <button class="mobile-menu" id="menuButton" aria-label="Open menu">☰</button>
+</nav>
+
+<main>
+<section class="hero">
+  <div class="container hero-inner">
+    <div>
+      <div class="eyebrow">A global creative ecosystem</div>
+      <h1>Where imagination becomes <span class="gradient-text">creation.</span></h1>
+      <p class="hero-description">
+        Discover a world where artists, designers, students and creative
+        businesses turn ideas into meaningful creations. Create, learn,
+        collaborate and grow with ARTVERSE GLOBAL.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-light" href="/customer/">Explore ARTVERSE →</a>
+        <a class="btn btn-ghost" href="#divisions">Discover the ecosystem</a>
+      </div>
+      <p class="hero-note">CREATE. INNOVATE. LEARN. CONNECT. GROW.</p>
+    </div>
+
+    <div class="visual" aria-label="Abstract creative artwork">
+      <div class="art-card">
+        <div class="art-card-label">
+          <small>CREATIVITY WITHOUT BOUNDARIES</small>
+          <strong>Imagine more.</strong>
+        </div>
+      </div>
+      <div class="floating-tag tag-one">✦ AI-powered creativity</div>
+      <div class="floating-tag tag-two">◈ Global creative community</div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="divisions">
+  <div class="container">
+    <div class="section-heading">
+      <small>The ARTVERSE ecosystem</small>
+      <h2>One universe. Endless possibilities.</h2>
+      <p>Everything creative, connected in one ecosystem.</p>
+    </div>
+
+    <div class="division-grid">
+      <article class="division">
+        <div class="division-icon">🎨</div>
+        <h3>ARTVERSE STUDIO</h3>
+        <p>Create artwork, illustrations, graphics, brands and professional creative projects.</p>
+      </article>
+      <article class="division">
+        <div class="division-icon">✦</div>
+        <h3>ARTVERSE AI</h3>
+        <p>Explore AI-assisted creation, design concepts, enhancement and creative intelligence.</p>
+      </article>
+      <article class="division">
+        <div class="division-icon">🎓</div>
+        <h3>ARTVERSE ACADEMY</h3>
+        <p>Learn creative skills through courses, workshops, assessments and certifications.</p>
+      </article>
+      <article class="division">
+        <div class="division-icon">🛍</div>
+        <h3>ARTVERSE MARKET</h3>
+        <p>Discover creative products, digital assets, services and professional commissions.</p>
+      </article>
+      <article class="division">
+        <div class="division-icon">▧</div>
+        <h3>ARTVERSE GALLERY</h3>
+        <p>Showcase portfolios, publish collections and participate in creative exhibitions.</p>
+      </article>
+      <article class="division">
+        <div class="division-icon">◎</div>
+        <h3>ARTVERSE CONNECT</h3>
+        <p>Meet creators, collaborate, find mentors and build professional relationships.</p>
+      </article>
+      <article class="division">
+        <div class="division-icon">◫</div>
+        <h3>ARTVERSE PRO</h3>
+        <p>Manage clients, creative agencies, proposals, contracts and project delivery.</p>
+      </article>
+      <article class="division">
+        <div class="division-icon">⌘</div>
+        <h3>ARTVERSE RESEARCH</h3>
+        <p>Explore creative technology, innovation, sustainable design and emerging ideas.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section feature" id="technology">
+  <div class="container feature-grid">
+    <div class="feature-panel">
+      <div class="eyebrow">Beyond traditional creativity</div>
+      <h3>Human imagination.<br>Intelligent technology.</h3>
+      <p>
+        ARTVERSE AI is designed to support creative thinking and production,
+        while keeping creators at the centre of their work.
+      </p>
+    </div>
+
+    <div class="feature-list">
+      <div class="feature-item">
+        <span class="number">01</span>
+        <div><h3>Create with intelligence</h3><p>Use AI-assisted tools to explore concepts and creative directions.</p></div>
+      </div>
+      <div class="feature-item">
+        <span class="number">02</span>
+        <div><h3>Build your portfolio</h3><p>Organize projects and establish your creative identity.</p></div>
+      </div>
+      <div class="feature-item">
+        <span class="number">03</span>
+        <div><h3>Turn creativity into opportunity</h3><p>Connect your skills with clients, collaborators and markets.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="about">
+  <div class="container">
+    <div class="cta">
+      <div class="eyebrow">Your creative journey starts here</div>
+      <h2>Make room for what you imagine.</h2>
+      <p>
+        Join a growing ecosystem built for people who create, experiment,
+        learn and bring ideas to life.
+      </p>
+      <a href="/customer/" class="btn btn-light">Enter ARTVERSE →</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="container footer-inner">
+    <a class="brand" href="/">
+      <span class="brand-mark">A</span>
+      <span>ARTVERSE <span>GLOBAL</span></span>
+    </a>
+    <p>Where imagination becomes creation.</p>
+    <p>© <span id="year"></span> ARTVERSE GLOBAL. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+
+document.getElementById('menuButton').addEventListener('click', () => {
+  document.getElementById('navLinks').classList.toggle('open');
+});
+
+document.querySelectorAll('#navLinks a').forEach(link => {
+  link.addEventListener('click', () => {
+    document.getElementById('navLinks').classList.remove('open');
+  });
+});
+</script>
+</body>
+</html>

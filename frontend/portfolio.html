@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Creator Portfolio | ARTVERSE GLOBAL</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--panel:#121a2d;--text:#edf2ff;--muted:#91a0ba;--line:#26334c;--blue:#477bff;--orange:#ff914d}
+[data-theme=light]{color-scheme:light;--bg:#f3f6fc;--panel:#fff;--text:#17233a;--muted:#68758c;--line:#dce3ef;--blue:#315fe0;--orange:#e87530}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px Arial,sans-serif}
+header{height:68px;background:var(--panel);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 5%}
+a{color:inherit;text-decoration:none}.brand{font-weight:900;letter-spacing:1px}.brand span{color:var(--orange)}
+button{border:1px solid var(--line);background:var(--bg);color:var(--text);padding:10px 13px;border-radius:9px;cursor:pointer}
+main{max-width:1100px;margin:35px auto;padding:0 18px}
+.hero{padding:35px 20px;text-align:center;background:var(--panel);border:1px solid var(--line);border-radius:18px}
+.avatar{width:110px;height:110px;border-radius:50%;object-fit:cover;border:3px solid var(--line)}
+h1{margin:15px 0 6px;font-size:30px}.muted{color:var(--muted);line-height:1.6}
+.bio{max-width:700px;margin:12px auto}
+.tags{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:15px 0}
+.tag{border:1px solid var(--line);padding:6px 10px;border-radius:20px;color:var(--muted);font-size:12px}
+.social{display:flex;justify-content:center;gap:15px;flex-wrap:wrap;margin-top:18px;color:var(--blue)}
+h2{margin:35px 0 18px}
+.projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;overflow:hidden}
+.cover{height:240px;background:var(--panel);display:flex;align-items:center;justify-content:center;color:var(--muted)}
+.cover img,.cover video{width:100%;height:100%;object-fit:cover}
+.body{padding:18px}.body h3{margin:0 0 9px}.body p{color:var(--muted);line-height:1.6}
+.media{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:13px}
+.media img,.media video{width:100%;height:150px;object-fit:cover;border-radius:8px;background:var(--bg)}
+.case{border-top:1px solid var(--line);margin-top:16px;padding-top:12px}
+.case h4{margin:13px 0 5px}.case p{margin:0}
+.links{display:flex;gap:12px;flex-wrap:wrap;margin-top:15px;color:var(--blue)}
+.empty{text-align:center;padding:45px;color:var(--muted)}
+footer{text-align:center;color:var(--muted);padding:35px}
+@media(max-width:650px){.projects{grid-template-columns:1fr}.cover{height:200px}}
+</style>
+</head>
+<body>
+<header>
+ <a class="brand" href="/index.html">ARTVERSE <span>GLOBAL</span></a>
+ <button id="themeButton">☀ / ☾</button>
+</header>
+<main>
+ <section class="hero" id="profile">
+  <div class="muted">Loading creator portfolio...</div>
+ </section>
+ <h2>Selected projects</h2>
+ <section class="projects" id="projects"></section>
+</main>
+<footer>Where imagination becomes creation. · ARTVERSE GLOBAL</footer>
+<script>
+const API=`${location.protocol}//${location.hostname}:5001/api/v1`;
+const $=id=>document.getElementById(id);
+document.documentElement.dataset.theme=localStorage.getItem('artverse-theme')||'dark';
+$('themeButton').onclick=()=>{
+ const next=document.documentElement.dataset.theme==='dark'?'light':'dark';
+ document.documentElement.dataset.theme=next;
+ localStorage.setItem('artverse-theme',next);
+};
+function esc(v=''){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function https(v){return typeof v==='string'&&/^https:\/\//i.test(v);}
+function mediaItem(m){
+ if(!https(m.url))return '';
+ return m.type==='video'
+ ? `<video controls preload="metadata" src="${esc(m.url)}"></video>`
+ : `<img loading="lazy" src="${esc(m.url)}" alt="${esc(m.caption||'Project media')}">`;
+}
+function section(title,value){
+ return value?`<div class="case"><h4>${title}</h4><p>${esc(value)}</p></div>`:'';
+}
+async function load(){
+ const username=new URLSearchParams(location.search).get('username');
+ if(!username){$('profile').textContent='No creator username was supplied.';return;}
+ try{
+  const response=await fetch(`${API}/portfolio/public/${encodeURIComponent(username)}`);
+  const data=await response.json();
+  if(!response.ok)throw new Error(data.error||'Portfolio not found.');
+  const portfolio=data.portfolio||{};
+  const user=portfolio;
+  const p=user.profile||{};
+  const links=p.socialLinks||{};
+  const social=Object.entries(links).filter(([,url])=>https(url))
+   .map(([name,url])=>`<a target="_blank" rel="noopener noreferrer" href="${esc(url)}">${esc(name)}</a>`).join('');
+  $('profile').innerHTML=`
+   <img class="avatar" src="${https(p.avatarUrl)?esc(p.avatarUrl):'https://placehold.co/200x200/17233a/ffffff?text=AG'}" alt="">
+   <h1>${esc(user.displayName||'ARTVERSE Creator')}</h1>
+   <div class="muted">@${esc(user.username||username)}</div>
+   <p class="bio muted">${esc(p.bio||'Creative professional on ARTVERSE GLOBAL.')}</p>
+   <div class="tags">${(p.specialties||[]).map(x=>`<span class="tag">${esc(x)}</span>`).join('')}</div>
+   <div class="tags">${(p.skills||[]).map(x=>`<span class="tag">${esc(x)}</span>`).join('')}</div>
+   <div class="muted">${[p.city,p.country].filter(Boolean).map(esc).join(', ')}</div>
+   <div class="social">${social}</div>`;
+  const root=$('projects');
+  const items=portfolio.projects||[];
+  if(!items.length){root.innerHTML='<div class="empty">This creator has not published any projects yet.</div>';return;}
+  root.innerHTML=items.map(project=>{
+   const c=project.caseStudy||{};
+   const cover=https(project.coverUrl)?`<img src="${esc(project.coverUrl)}" alt="">`:'Project';
+   const media=(project.media||[]).map(mediaItem).filter(Boolean).join('');
+   const links=(project.links||[]).filter(l=>https(l.url))
+    .map(l=>`<a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.label)}</a>`).join('');
+   return `<article class="card">
+    <div class="cover">${cover}</div>
+    <div class="body">
+     <div class="muted">${esc(project.category||'Creative project')}</div>
+     <h3>${esc(project.title)}</h3>
+     <p>${esc(project.summary||project.description||'')}</p>
+     ${project.description?`<p>${esc(project.description)}</p>`:''}
+     <div class="tags">${(project.tools||[]).map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div>
+     ${media?`<div class="media">${media}</div>`:''}
+     ${section('The problem',c.problem)}
+     ${section('The concept',c.concept)}
+     ${section('Research and process',c.process)}
+     ${section('The solution',c.solution)}
+     ${section('Result and impact',c.outcome)}
+     ${links?`<div class="links">${links}</div>`:''}
+    </div>
+   </article>`;
+  }).join('');
+ }catch(error){
+  $('profile').innerHTML=`<h1>Portfolio unavailable</h1><p class="muted">${esc(error.message)}</p>`;
+  $('projects').innerHTML='';
+ }
+}
+load();
+</script>
+</body>
+</html>

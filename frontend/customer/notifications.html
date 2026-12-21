@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1020">
+<title>Notifications | ARTVERSE GLOBAL</title>
+<style>
+:root{
+--bg:#0b1020;--panel:#111a30;--panel2:#17223a;
+--text:#eef3ff;--muted:#9ba9c2;--line:#26334d;
+--blue:#397cff;--orange:#ff914d;--green:#39c98a;
+}
+[data-theme="light"]{
+--bg:#f3f6fc;--panel:#fff;--panel2:#edf2fa;
+--text:#17243a;--muted:#64748b;--line:#dce4f0;
+--blue:#2465df;--orange:#e87932;--green:#159b68;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);
+font-family:Arial,sans-serif}
+button,select{font:inherit}
+.layout{max-width:1100px;margin:auto;padding:25px 20px}
+.top{display:flex;align-items:center;justify-content:space-between;
+gap:12px;flex-wrap:wrap;margin-bottom:28px}
+.logo{font-size:19px;font-weight:900;letter-spacing:1px}
+.logo span{color:var(--blue)}
+.actions{display:flex;gap:9px;flex-wrap:wrap}
+button,select{border:1px solid var(--line);background:var(--panel2);
+color:var(--text);border-radius:9px;padding:10px 13px;cursor:pointer}
+button.primary{background:var(--blue);border-color:var(--blue);color:white}
+h1{font-size:27px;margin:0 0 8px}
+.muted{color:var(--muted);font-size:13px}
+.summary{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0}
+.stat{background:var(--panel);border:1px solid var(--line);
+border-radius:12px;padding:16px 20px;min-width:145px}
+.stat strong{font-size:23px;display:block;margin-bottom:5px}
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:16px}
+.list{display:grid;gap:10px}
+.item{background:var(--panel);border:1px solid var(--line);
+border-radius:13px;padding:17px;display:flex;gap:14px;
+align-items:flex-start}
+.item.unread{border-left:3px solid var(--blue)}
+.symbol{width:40px;height:40px;flex-shrink:0;
+display:grid;place-items:center;border-radius:11px;
+background:var(--panel2);font-size:19px}
+.content{min-width:0;flex:1}
+.content h3{font-size:15px;margin:1px 0 7px}
+.content p{font-size:13px;line-height:1.55;color:var(--muted);margin:0}
+.time{font-size:11px;color:var(--muted);margin-top:9px}
+.item-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+.item-actions button{font-size:11px;padding:7px 9px}
+.empty{background:var(--panel);border:1px dashed var(--line);
+border-radius:13px;text-align:center;padding:55px 20px;color:var(--muted)}
+.footer{display:flex;justify-content:space-between;align-items:center;
+margin-top:20px;gap:10px;flex-wrap:wrap}
+#message{color:var(--orange);font-size:12px;margin:12px 0}
+@media(max-width:600px){
+.layout{padding:18px 13px}
+.item{padding:13px}
+.item-actions button{padding:8px}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+ <header class="top">
+  <div class="logo">ARTVERSE <span>GLOBAL</span></div>
+  <div class="actions">
+   <button id="theme">☀ / ☾</button>
+   <button onclick="location.href='/customer/dashboard.html'">Workspace</button>
+  </div>
+ </header>
+
+ <section>
+  <h1>Notifications</h1>
+  <div class="muted">Your activity, updates and important account alerts.</div>
+ </section>
+
+ <section class="summary">
+  <div class="stat">
+   <strong id="unreadCount">0</strong>
+   <span class="muted">Unread notifications</span>
+  </div>
+  <div class="stat">
+   <strong id="totalCount">0</strong>
+   <span class="muted">Loaded notifications</span>
+  </div>
+ </section>
+
+ <div class="actions" style="margin-bottom:17px">
+  <button class="primary" id="readAll">Mark all as read</button>
+  <button id="clearRead">Clear read notifications</button>
+ </div>
+
+ <div class="filters">
+  <select id="category">
+   <option value="">All categories</option>
+   <option value="messages">Messages</option>
+   <option value="social">Social</option>
+   <option value="portfolio">Portfolio</option>
+   <option value="academy">Academy</option>
+   <option value="marketplace">Marketplace</option>
+   <option value="professional">Professional</option>
+   <option value="payments">Payments</option>
+   <option value="account">Account</option>
+   <option value="system">System</option>
+  </select>
+
+  <select id="readFilter">
+   <option value="">All notifications</option>
+   <option value="false">Unread only</option>
+   <option value="true">Read only</option>
+  </select>
+
+  <button id="refresh">Refresh</button>
+ </div>
+
+ <div id="message"></div>
+ <section class="list" id="list">
+  <div class="empty">Loading notifications...</div>
+ </section>
+
+ <footer class="footer">
+  <span class="muted" id="pageInfo">Page 1</span>
+  <div class="actions">
+   <button id="previous">Previous</button>
+   <button id="next">Next</button>
+  </div>
+ </footer>
+</div>
+
+<script>
+const API = `${location.protocol}//${location.hostname}:5001/api/v1`;
+const $ = id => document.getElementById(id);
+
+let page = 1;
+let pages = 1;
+let notifications = [];
+
+const icons = {
+ messages:'✉',social:'♡',portfolio:'▧',academy:'🎓',
+ marketplace:'🛍',professional:'💼',payments:'↗',
+ account:'♙',system:'◇'
+};
+
+function escapeHTML(value){
+ return String(value ?? '').replace(/[&<>"']/g,c=>({
+ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+ }[c]));
+}
+
+function setMessage(value){
+ $('message').textContent=value || '';
+}
+
+async function api(path,options={}){
+ const response=await fetch(`${API}${path}`,{
+  credentials:'include',
+  ...options,
+  headers:{
+   'Content-Type':'application/json',
+   ...(options.headers||{})
+  }
+ });
+
+ const data=await response.json().catch(()=>({}));
+
+ if(response.status===401){
+  location.href='/customer/index.html';
+  throw new Error('Authentication required.');
+ }
+
+ if(!response.ok){
+  throw new Error(data.message || data.error || 'Request failed.');
+ }
+
+ return data;
+}
+
+function formatDate(value){
+ const date=new Date(value);
+ if(Number.isNaN(date.getTime()))return '';
+ return date.toLocaleString();
+}
+
+async function load(){
+ setMessage('');
+ $('list').innerHTML='<div class="empty">Loading notifications...</div>';
+
+ try{
+  const params=new URLSearchParams({
+   page:String(page),
+   limit:'20'
+  });
+
+  if($('category').value)params.set('category',$('category').value);
+  if($('readFilter').value)params.set('read',$('readFilter').value);
+
+  const data=await api(`/notifications?${params}`);
+
+  notifications=data.notifications || [];
+  pages=Math.max(data.pagination?.pages || 1,1);
+
+  $('unreadCount').textContent=data.unreadCount ?? 0;
+  $('totalCount').textContent=notifications.length;
+  $('pageInfo').textContent=`Page ${page} of ${pages}`;
+
+  render();
+ }catch(error){
+  $('list').innerHTML='<div class="empty">Could not load notifications.</div>';
+  setMessage(error.message);
+ }
+}
+
+function render(){
+ if(!notifications.length){
+  $('list').innerHTML='<div class="empty">No notifications found.<br><br>Your updates will appear here.</div>';
+  return;
+ }
+
+ $('list').innerHTML=notifications.map(item=>`
+  <article class="item ${item.isRead?'':'unread'}">
+   <div class="symbol">${icons[item.category] || '◇'}</div>
+   <div class="content">
+    <h3>${escapeHTML(item.title)}</h3>
+    <p>${escapeHTML(item.body)}</p>
+    <div class="time">${escapeHTML(item.category)} · ${escapeHTML(formatDate(item.createdAt))}</div>
+    <div class="item-actions">
+     ${item.isRead?'':`<button data-read="${escapeHTML(item.id)}">Mark read</button>`}
+     ${item.actionUrl?`<button data-open="${escapeHTML(item.id)}">Open</button>`:''}
+     <button data-delete="${escapeHTML(item.id)}">Delete</button>
+    </div>
+   </div>
+  </article>
+ `).join('');
+}
+
+$('list').addEventListener('click',async event=>{
+ const button=event.target.closest('button');
+ if(!button)return;
+
+ try{
+  if(button.dataset.read){
+   await api(`/notifications/${encodeURIComponent(button.dataset.read)}/read`,{
+    method:'PATCH'
+   });
+   await load();
+  }
+
+  if(button.dataset.delete){
+   await api(`/notifications/${encodeURIComponent(button.dataset.delete)}`,{
+    method:'DELETE'
+   });
+   await load();
+  }
+
+  if(button.dataset.open){
+   const item=notifications.find(x=>x.id===button.dataset.open);
+   if(!item)return;
+
+   if(!item.isRead){
+    await api(`/notifications/${encodeURIComponent(item.id)}/read`,{
+     method:'PATCH'
+    });
+   }
+
+   if(item.actionUrl){
+    const target=new URL(item.actionUrl,location.origin);
+    if(target.protocol==='https:' || target.origin===location.origin){
+     location.href=target.href;
+    }
+   }
+
+   await load();
+  }
+ }catch(error){
+  setMessage(error.message);
+ }
+});
+
+$('readAll').onclick=async()=>{
+ try{
+  await api('/notifications/read-all',{method:'PATCH'});
+  await load();
+  setMessage('All notifications marked as read.');
+ }catch(error){setMessage(error.message);}
+};
+
+$('clearRead').onclick=async()=>{
+ if(!confirm('Delete all read notifications?'))return;
+
+ try{
+  await api('/notifications/read',{method:'DELETE'});
+  await load();
+  setMessage('Read notifications cleared.');
+ }catch(error){setMessage(error.message);}
+};
+
+$('refresh').onclick=()=>load();
+
+$('category').onchange=()=>{
+ page=1;
+ load();
+};
+
+$('readFilter').onchange=()=>{
+ page=1;
+ load();
+};
+
+$('previous').onclick=()=>{
+ if(page>1){page--;load();}
+};
+
+$('next').onclick=()=>{
+ if(page<pages){page++;load();}
+};
+
+$('theme').onclick=()=>{
+ const next=document.documentElement.dataset.theme==='light'?'dark':'light';
+ document.documentElement.dataset.theme=next;
+ localStorage.setItem('artverse-theme',next);
+};
+
+document.documentElement.dataset.theme=
+ localStorage.getItem('artverse-theme') || 'dark';
+
+async function init(){
+ try{
+  await api('/auth/me');
+  await load();
+ }catch(error){
+  setMessage(error.message);
+ }
+}
+
+init();
+</script>
+</body>
+</html>

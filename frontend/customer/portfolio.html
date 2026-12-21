@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My Portfolio | ARTVERSE GLOBAL</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--panel:#121a2d;--field:#0d1527;--text:#edf2ff;--muted:#91a0ba;--line:#26334c;--blue:#477bff;--orange:#ff914d}
+[data-theme=light]{color-scheme:light;--bg:#f3f6fc;--panel:#fff;--field:#f7f9fd;--text:#17233a;--muted:#68758c;--line:#dce3ef;--blue:#315fe0;--orange:#e87530}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px Arial,sans-serif}
+header{height:68px;background:var(--panel);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 4%;position:sticky;top:0;z-index:5}
+.brand{font-weight:900;letter-spacing:1px;color:var(--text);text-decoration:none}.brand span{color:var(--orange)}
+button,.btn{border:1px solid var(--line);border-radius:9px;padding:10px 14px;background:var(--field);color:var(--text);cursor:pointer;text-decoration:none;font-weight:700}
+button.primary{background:var(--blue);border-color:var(--blue);color:white}
+button.danger{color:#ff7777}
+button:disabled{opacity:.5;cursor:not-allowed}
+main{max-width:1200px;margin:30px auto;padding:0 18px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+h1{font-size:29px;margin:0 0 7px}.muted{color:var(--muted)}
+.top p{margin:0;color:var(--muted)}
+.actions{display:flex;gap:9px;flex-wrap:wrap}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:20px;margin-bottom:18px}
+.panel h2{font-size:18px;margin:0 0 17px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.field{display:flex;flex-direction:column;gap:7px}
+.field.full{grid-column:1/-1}
+label{font-size:12px;color:var(--muted);font-weight:700}
+input,textarea,select{width:100%;border:1px solid var(--line);border-radius:9px;background:var(--field);color:var(--text);padding:11px;font:inherit;outline:none}
+textarea{min-height:85px;resize:vertical}
+input:focus,textarea:focus,select:focus{border-color:var(--blue)}
+.hint{font-size:11px;color:var(--muted);line-height:1.5}
+.form-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:17px}
+#message{font-size:13px;color:var(--muted);margin-top:13px;min-height:18px}
+.project-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.project{border:1px solid var(--line);border-radius:13px;overflow:hidden;background:var(--panel);min-width:0}
+.cover{height:155px;background:var(--field);display:flex;align-items:center;justify-content:center;overflow:hidden;color:var(--muted)}
+.cover img,.cover video{width:100%;height:100%;object-fit:cover}
+.project-body{padding:14px}
+.project h3{font-size:16px;margin:0 0 8px}
+.project p{font-size:13px;color:var(--muted);line-height:1.5;min-height:38px}
+.meta{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}
+.tag{font-size:10px;border:1px solid var(--line);padding:5px 8px;border-radius:20px;color:var(--muted)}
+.project-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+.project-actions button{font-size:11px;padding:8px 10px}
+.status{font-size:10px;font-weight:800;text-transform:uppercase;color:var(--orange)}
+.empty{padding:35px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:12px;grid-column:1/-1}
+.profile-box{text-align:center}
+.avatar{width:85px;height:85px;border-radius:50%;object-fit:cover;background:var(--field);border:2px solid var(--line)}
+.profile-box h3{margin:12px 0 5px}
+.share{word-break:break-all;font-size:12px;color:var(--muted);margin:12px 0}
+hr{border:0;border-top:1px solid var(--line);margin:19px 0}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.project-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.project-list,.grid{grid-template-columns:1fr}.field.full{grid-column:auto}main{margin:22px auto}header{padding:0 15px}.top{align-items:flex-start}}
+</style>
+</head>
+<body>
+<header>
+ <a class="brand" href="/customer/dashboard.html">ARTVERSE <span>GLOBAL</span></a>
+ <div class="actions">
+  <button id="themeButton" type="button">☀ / ☾</button>
+  <a class="btn" href="/customer/dashboard.html">Dashboard</a>
+ </div>
+</header>
+
+<main>
+ <div class="top">
+  <div>
+   <h1>My Portfolio</h1>
+   <p>Build your creative record. Document your work. Share your achievements.</p>
+  </div>
+  <div class="actions">
+   <button type="button" id="shareButton">Copy public link</button>
+   <button class="primary" type="button" id="newButton">+ New project</button>
+  </div>
+ </div>
+
+ <div class="layout">
+  <section>
+   <div class="panel" id="editor">
+    <h2 id="formTitle">Create a project</h2>
+    <form id="projectForm">
+     <div class="grid">
+      <div class="field full">
+       <label for="title">PROJECT TITLE *</label>
+       <input id="title" required minlength="3" maxlength="120" placeholder="Project name">
+      </div>
+      <div class="field full">
+       <label for="summary">SHORT SUMMARY</label>
+       <input id="summary" maxlength="300" placeholder="A short introduction to this project">
+      </div>
+      <div class="field">
+       <label for="category">CATEGORY</label>
+       <select id="category">
+        <option>Graphic Design</option><option>Illustration</option>
+        <option>Photography</option><option>Architecture</option>
+        <option>Fashion</option><option>UI / UX</option>
+        <option>3D Design</option><option>Animation</option>
+        <option>Branding</option><option>Fine Art</option>
+        <option>Research</option><option>Other</option>
+       </select>
+      </div>
+      <div class="field">
+       <label for="role">YOUR ROLE</label>
+       <input id="role" maxlength="120" placeholder="e.g. Lead designer">
+      </div>
+      <div class="field full">
+       <label for="description">PROJECT DESCRIPTION</label>
+       <textarea id="description" maxlength="10000" placeholder="Explain the project, its purpose and what you created..."></textarea>
+      </div>
+      <div class="field">
+       <label for="tags">TAGS</label>
+       <input id="tags" placeholder="branding, logo, identity">
+       <small class="hint">Comma-separated, maximum 20.</small>
+      </div>
+      <div class="field">
+       <label for="tools">TOOLS AND TECHNOLOGIES</label>
+       <input id="tools" placeholder="Photoshop, Blender, Figma">
+       <small class="hint">Comma-separated, maximum 20.</small>
+      </div>
+      <div class="field full">
+       <label for="coverUrl">COVER IMAGE URL</label>
+       <input id="coverUrl" type="url" placeholder="https://...">
+      </div>
+      <div class="field full">
+       <label for="media">PROJECT MEDIA</label>
+       <textarea id="media" placeholder="One item per line:&#10;image | https://example.com/image.jpg | Main design&#10;video | https://example.com/video.mp4 | Project demonstration"></textarea>
+       <small class="hint">Format: image or video | HTTPS URL | caption. Maximum 20 items. These are external media URLs, not file uploads.</small>
+      </div>
+      <div class="field full">
+       <label for="links">EXTERNAL PROJECT LINKS</label>
+       <textarea id="links" placeholder="Behance | https://behance.net/...&#10;Live project | https://example.com"></textarea>
+       <small class="hint">One per line: label | HTTPS URL. Maximum 10.</small>
+      </div>
+     </div>
+
+     <hr>
+     <h2>Case study</h2>
+     <div class="grid">
+      <div class="field full"><label for="problem">THE PROBLEM</label><textarea id="problem" maxlength="3000" placeholder="What problem were you addressing?"></textarea></div>
+      <div class="field full"><label for="concept">THE CONCEPT</label><textarea id="concept" maxlength="3000" placeholder="What was your idea or creative direction?"></textarea></div>
+      <div class="field full"><label for="process">RESEARCH AND PROCESS</label><textarea id="process" maxlength="5000" placeholder="Research, development, iterations and decisions..."></textarea></div>
+      <div class="field full"><label for="solution">THE SOLUTION</label><textarea id="solution" maxlength="3000" placeholder="What did you create?"></textarea></div>
+      <div class="field full"><label for="outcome">RESULT AND IMPACT</label><textarea id="outcome" maxlength="3000" placeholder="What was achieved or learned?"></textarea></div>
+     </div>
+
+     <div class="form-actions">
+      <button class="primary" type="submit" id="saveButton">Save draft</button>
+      <button type="button" id="cancelButton">Clear form</button>
+     </div>
+     <div id="message" role="status"></div>
+    </form>
+   </div>
+
+   <div class="panel">
+    <h2>My projects</h2>
+    <div class="project-list" id="projectList">
+     <div class="empty">Loading your projects...</div>
+    </div>
+   </div>
+  </section>
+
+  <aside>
+   <div class="panel profile-box">
+    <img class="avatar" id="avatar" alt="Creator profile">
+    <h3 id="creatorName">Loading profile...</h3>
+    <div class="muted" id="creatorUsername"></div>
+    <div class="share" id="publicUrl">Set a username in your profile to create your public portfolio URL.</div>
+    <a class="btn" href="/customer/profile.html">Edit creator profile</a>
+   </div>
+   <div class="panel">
+    <h2>Portfolio guidelines</h2>
+    <p class="muted">• Save projects as drafts while working.</p>
+    <p class="muted">• Publish only work you are ready to show.</p>
+    <p class="muted">• Public projects appear on your shareable portfolio.</p>
+    <p class="muted">• Private projects remain visible only to you.</p>
+    <p class="muted">• Use media you own or have permission to display.</p>
+   </div>
+  </aside>
+ </div>
+</main>
+
+<script>
+const API = `${location.protocol}//${location.hostname}:5001/api/v1`;
+const $ = id => document.getElementById(id);
+let projects = [];
+let editingId = null;
+let creator = null;
+
+const savedTheme = localStorage.getItem('artverse-theme') || 'dark';
+document.documentElement.dataset.theme = savedTheme;
+
+$('themeButton').onclick = () => {
+ const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+ document.documentElement.dataset.theme = next;
+ localStorage.setItem('artverse-theme', next);
+};
+
+function listValue(value,max){
+ return [...new Set(value.split(',').map(x=>x.trim()).filter(Boolean))].slice(0,max);
+}
+function parseMedia(value){
+ return value.split('\n').map(line=>line.trim()).filter(Boolean).map(line=>{
+  const parts=line.split('|').map(x=>x.trim());
+  if(parts.length<2) throw new Error('Invalid media line. Use: image | HTTPS URL | caption');
+  return {type:parts[0].toLowerCase(),url:parts[1],caption:parts.slice(2).join(' | ')};
+ });
+}
+function parseLinks(value){
+ return value.split('\n').map(line=>line.trim()).filter(Boolean).map(line=>{
+  const parts=line.split('|').map(x=>x.trim());
+  if(parts.length<2) throw new Error('Invalid link line. Use: label | HTTPS URL');
+  return {label:parts[0],url:parts.slice(1).join(' | ')};
+ });
+}
+function message(text){$('message').textContent=text;}
+function safeImage(url){
+ return typeof url==='string' && /^https:\/\//i.test(url);
+}
+function escapeHTML(value=''){
+ return String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+async function request(path,options={}){
+ const response=await fetch(API+path,{credentials:'include',...options,
+  headers:{...(options.body?{'Content-Type':'application/json'}:{}),...(options.headers||{})}});
+ const data=await response.json().catch(()=>({}));
+ if(response.status===401){location.href='/customer/';throw new Error('Please sign in again.');}
+ if(!response.ok) throw new Error(data.error||'Request failed');
+ return data;
+}
+function resetForm(){
+ editingId=null;
+ $('projectForm').reset();
+ $('formTitle').textContent='Create a project';
+ $('saveButton').textContent='Save draft';
+ message('');
+}
+function fillForm(p){
+ editingId=p.id||p._id;
+ $('formTitle').textContent='Edit project';
+ $('title').value=p.title||'';
+ $('summary').value=p.summary||'';
+ $('category').value=p.category||'Other';
+ $('role').value=p.role||'';
+ $('description').value=p.description||'';
+ $('tags').value=(p.tags||[]).join(', ');
+ $('tools').value=(p.tools||[]).join(', ');
+ $('coverUrl').value=p.coverUrl||'';
+ $('media').value=(p.media||[]).map(m=>`${m.type} | ${m.url} | ${m.caption||''}`).join('\n');
+ $('links').value=(p.links||[]).map(l=>`${l.label} | ${l.url}`).join('\n');
+ const c=p.caseStudy||{};
+ for(const key of ['problem','concept','process','solution','outcome']) $(key).value=c[key]||'';
+ $('saveButton').textContent='Save changes';
+ $('editor').scrollIntoView({behavior:'smooth'});
+}
+function renderProjects(){
+ const root=$('projectList');
+ if(!projects.length){root.innerHTML='<div class="empty">No projects yet. Create your first project to start building your portfolio.</div>';return;}
+ root.innerHTML=projects.map(p=>{
+  const id=escapeHTML(p.id||p._id);
+  const cover=safeImage(p.coverUrl)?`<img src="${escapeHTML(p.coverUrl)}" alt="" loading="lazy">`:'No cover image';
+  const state=escapeHTML(p.status||'draft');
+  return `<article class="project">
+   <div class="cover">${cover}</div>
+   <div class="project-body">
+    <div class="status">${state} · ${escapeHTML(p.visibility||'private')}</div>
+    <h3>${escapeHTML(p.title)}</h3>
+    <p>${escapeHTML(p.summary||p.description||'No project summary yet.')}</p>
+    <div class="meta"><span class="tag">${escapeHTML(p.category||'Other')}</span>
+    ${(p.featured?'<span class="tag">Featured</span>':'')}
+    <span class="tag">${(p.media||[]).length} media</span></div>
+    <div class="project-actions">
+     <button data-edit="${id}">Edit</button>
+     ${p.status==='published'
+      ? `<button data-private="${id}">Make draft</button>`
+      : `<button class="primary" data-publish="${id}">Publish</button>`}
+     <button class="danger" data-delete="${id}">Delete</button>
+    </div>
+   </div></article>`;
+ }).join('');
+}
+async function loadProjects(){
+ const data=await request('/portfolio/projects');
+ projects=data.projects||[];
+ renderProjects();
+}
+async function loadProfile(){
+ const data=await request('/auth/profile');
+ creator=data.user;
+ const p=creator.profile||{};
+ $('creatorName').textContent=creator.displayName||'ARTVERSE creator';
+ $('creatorUsername').textContent=creator.username?'@'+creator.username:'Username not set';
+ $('avatar').src=safeImage(p.avatarUrl)?p.avatarUrl:'https://placehold.co/200x200/17233a/ffffff?text=AG';
+ if(creator.username){
+  const url=`${location.origin}/portfolio.html?username=${encodeURIComponent(creator.username)}`;
+  $('publicUrl').textContent=url;
+  $('shareButton').disabled=false;
+ }else{
+  $('publicUrl').textContent='Set a username in your profile to create your public portfolio URL.';
+  $('shareButton').disabled=true;
+ }
+}
+function projectPayload(){
+ const media=parseMedia($('media').value);
+ const links=parseLinks($('links').value);
+ if(media.length>20)throw new Error('Maximum 20 media items.');
+ if(links.length>10)throw new Error('Maximum 10 external links.');
+ return {
+  title:$('title').value.trim(),
+  summary:$('summary').value.trim(),
+  category:$('category').value,
+  role:$('role').value.trim(),
+  description:$('description').value.trim(),
+  tags:listValue($('tags').value,20),
+  tools:listValue($('tools').value,20),
+  coverUrl:$('coverUrl').value.trim(),
+  media,links,
+  caseStudy:{
+   problem:$('problem').value.trim(),
+   concept:$('concept').value.trim(),
+   process:$('process').value.trim(),
+   solution:$('solution').value.trim(),
+   outcome:$('outcome').value.trim()
+  }
+ };
+}
+$('projectForm').addEventListener('submit',async e=>{
+ e.preventDefault();
+ $('saveButton').disabled=true;
+ try{
+  const payload=projectPayload();
+  const data=await request(editingId?`/portfolio/projects/${editingId}`:'/portfolio/projects',{
+   method:editingId?'PATCH':'POST',body:JSON.stringify(payload)
+  });
+  message(data.message||'Project saved.');
+  resetForm();
+  await loadProjects();
+ }catch(err){message(err.message);}
+ finally{$('saveButton').disabled=false;}
+});
+$('projectList').addEventListener('click',async e=>{
+ const button=e.target.closest('button');
+ if(!button)return;
+ const id=button.dataset.edit||button.dataset.publish||button.dataset.private||button.dataset.delete;
+ const p=projects.find(x=>(x.id||x._id)===id);
+ if(!p)return;
+ try{
+  if(button.dataset.edit!==undefined){fillForm(p);return;}
+  if(button.dataset.delete!==undefined){
+   if(!confirm(`Permanently delete "${p.title}"? This cannot be undone.`))return;
+   await request(`/portfolio/projects/${id}`,{method:'DELETE'});
+  }else if(button.dataset.publish!==undefined){
+   if(!confirm(`Publish "${p.title}" publicly?`))return;
+   await request(`/portfolio/projects/${id}`,{method:'PATCH',body:JSON.stringify({status:'published',visibility:'public'})});
+  }else if(button.dataset.private!==undefined){
+   await request(`/portfolio/projects/${id}`,{method:'PATCH',body:JSON.stringify({status:'draft',visibility:'private'})});
+  }
+  await loadProjects();
+ }catch(err){message(err.message);}
+});
+$('newButton').onclick=()=>{resetForm();$('editor').scrollIntoView({behavior:'smooth'});$('title').focus();};
+$('cancelButton').onclick=resetForm;
+$('shareButton').onclick=async()=>{
+ if(!creator?.username)return;
+ const url=`${location.origin}/portfolio.html?username=${encodeURIComponent(creator.username)}`;
+ try{await navigator.clipboard.writeText(url);message('Public portfolio link copied.');}
+ catch{message(url);}
+};
+(async()=>{
+ try{await loadProfile();await loadProjects();}
+ catch(err){message(err.message);}
+})();
+</script>
+</body>
+</html>

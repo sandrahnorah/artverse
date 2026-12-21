@@ -1,0 +1,27 @@
+{
+  "name": "artverse-global",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "ARTVERSE GLOBAL - Global Art, Design and Creative Intelligence Ecosystem",
+  "scripts": {
+    "start": "node backend/server.js",
+    "dev": "node --watch backend/server.js",
+    "check": "node --check backend/server.js && node --check backend/app.js && find backend -type f -name '*.js' ! -name '*.backup' ! -name '*.portfolio-backup' ! -name '*.profile-backup' -print0 | xargs -0 -n1 node --check",
+    "test": "node --test backend/tests/security/*.test.js backend/tests/studio/*.test.js",
+    "audit": "npm audit",
+    "provision:super-admin": "node scripts/provision-super-admin.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "connect-mongo": "^6.0.0",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
+    "express-session": "^1.19.0",
+    "helmet": "^9.0.0",
+    "mongoose": "^9.13.6",
+    "zod": "^4.6.7"
+  }
+}

@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Profile | ARTVERSE GLOBAL</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--panel:#121a2d;--field:#0d1527;--text:#edf2ff;--muted:#91a0ba;--line:#26334c;--blue:#477bff;--orange:#ff914d}
+[data-theme="light"]{color-scheme:light;--bg:#f3f6fc;--panel:#fff;--field:#f7f9fd;--text:#17233a;--muted:#68758c;--line:#dce3ef;--blue:#315fe0;--orange:#e87530}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px Arial,sans-serif}
+header{height:70px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 5%;background:var(--panel)}
+.brand{font-weight:800;letter-spacing:1px}.brand span{color:var(--orange)}
+header a{color:var(--text);text-decoration:none}.actions{display:flex;gap:12px;align-items:center}
+button,.btn{border:1px solid var(--line);border-radius:10px;padding:11px 15px;background:var(--field);color:var(--text);cursor:pointer;text-decoration:none;font-weight:600}
+button.primary{background:var(--blue);border-color:var(--blue);color:white}
+main{max-width:1050px;margin:35px auto;padding:0 18px}
+.heading{margin-bottom:25px}.heading h1{margin:0 0 8px;font-size:28px}.heading p{color:var(--muted);margin:0}
+.layout{display:grid;grid-template-columns:280px 1fr;gap:20px;align-items:start}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:22px}
+.avatar-area{text-align:center}.avatar{width:112px;height:112px;border-radius:50%;object-fit:cover;background:var(--field);border:3px solid var(--line);display:block;margin:0 auto 15px}
+.avatar-name{font-size:19px;font-weight:700}.muted{color:var(--muted);font-size:13px}
+.account-info{border-top:1px solid var(--line);margin-top:22px;padding-top:16px}
+.info-row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;font-size:13px}.info-row span:first-child{color:var(--muted)}
+.section-title{font-size:17px;margin:0 0 18px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{display:flex;flex-direction:column;gap:7px}.field.full{grid-column:1/-1}
+label{font-size:13px;color:var(--muted);font-weight:600}
+input,textarea{width:100%;background:var(--field);color:var(--text);border:1px solid var(--line);border-radius:9px;padding:12px;font:inherit;outline:none}
+input:focus,textarea:focus{border-color:var(--blue)}textarea{min-height:105px;resize:vertical}
+small.hint{color:var(--muted);font-size:11px}
+.divider{border:0;border-top:1px solid var(--line);margin:25px 0}
+.section-gap{margin-top:26px}.save-row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:22px}
+#message{font-size:13px;color:var(--muted)}.readonly{opacity:.8}
+@media(max-width:760px){.layout{grid-template-columns:1fr}main{margin:24px auto}.fields{grid-template-columns:1fr}.field.full{grid-column:auto}header{padding:0 16px}}
+</style>
+</head>
+<body>
+<header>
+ <a class="brand" href="/customer/dashboard.html">ARTVERSE <span>GLOBAL</span></a>
+ <div class="actions">
+  <button type="button" id="themeButton">☀ / ☾</button>
+  <a class="btn" href="/customer/dashboard.html">← Dashboard</a>
+ </div>
+</header>
+
+<main>
+ <div class="heading">
+  <h1>My Profile</h1>
+  <p>Build your creative identity and tell the ARTVERSE community what you do.</p>
+ </div>
+
+ <div class="layout">
+  <aside class="panel">
+   <div class="avatar-area">
+    <img id="avatarPreview" class="avatar" alt="Profile picture" src="https://placehold.co/200x200/17233a/ffffff?text=AG">
+    <div class="avatar-name" id="sideName">Loading profile...</div>
+    <div class="muted" id="sideUsername">@username</div>
+   </div>
+   <div class="account-info">
+    <div class="info-row"><span>Email</span><strong id="sideEmail">-</strong></div>
+    <div class="info-row"><span>Account status</span><strong id="sideStatus">-</strong></div>
+    <div class="info-row"><span>Email verified</span><strong id="sideVerified">-</strong></div>
+    <div class="info-row"><span>Member since</span><strong id="sideJoined">-</strong></div>
+    <div class="info-row"><span>Roles</span><strong id="sideRoles">-</strong></div>
+   </div>
+   <p class="muted">Your email, account roles and security status are managed separately and cannot be edited here.</p>
+  </aside>
+
+  <section class="panel">
+   <form id="profileForm">
+    <h2 class="section-title">Personal identity</h2>
+    <div class="fields">
+     <div class="field">
+      <label for="displayName">Display name</label>
+      <input id="displayName" maxlength="100" minlength="2" required>
+     </div>
+     <div class="field">
+      <label for="username">Username</label>
+      <input id="username" maxlength="24" minlength="3" pattern="[a-zA-Z0-9_]+" placeholder="your_username">
+      <small class="hint">3 to 24 characters. Letters, numbers and underscores.</small>
+     </div>
+     <div class="field full">
+      <label for="bio">About you</label>
+      <textarea id="bio" maxlength="500" placeholder="Tell people about your creative work..."></textarea>
+      <small class="hint">Maximum 500 characters.</small>
+     </div>
+     <div class="field">
+      <label for="country">Country</label>
+      <input id="country" maxlength="100" placeholder="e.g. Kenya">
+     </div>
+     <div class="field">
+      <label for="city">City / Location</label>
+      <input id="city" maxlength="100" placeholder="e.g. Nairobi">
+     </div>
+     <div class="field full">
+      <label for="avatarUrl">Profile picture URL</label>
+      <input id="avatarUrl" type="url" placeholder="https://...">
+      <small class="hint">Use a secure HTTPS image URL. Direct image uploads can be added with media storage later.</small>
+     </div>
+     <div class="field full">
+      <label for="website">Website</label>
+      <input id="website" type="url" placeholder="https://yourwebsite.com">
+     </div>
+    </div>
+
+    <hr class="divider">
+    <h2 class="section-title">Creative identity</h2>
+    <div class="fields">
+     <div class="field full">
+      <label for="specialties">Specialties</label>
+      <input id="specialties" placeholder="Graphic design, illustration, photography">
+      <small class="hint">Separate entries with commas. Maximum 12.</small>
+     </div>
+     <div class="field full">
+      <label for="skills">Skills</label>
+      <input id="skills" placeholder="Photoshop, Blender, typography">
+      <small class="hint">Separate entries with commas. Maximum 30.</small>
+     </div>
+    </div>
+
+    <hr class="divider">
+    <h2 class="section-title">Social links</h2>
+    <div class="fields">
+     <div class="field"><label for="instagram">Instagram</label><input id="instagram" type="url" placeholder="https://instagram.com/..."></div>
+     <div class="field"><label for="behance">Behance</label><input id="behance" type="url" placeholder="https://behance.net/..."></div>
+     <div class="field"><label for="dribbble">Dribbble</label><input id="dribbble" type="url" placeholder="https://dribbble.com/..."></div>
+     <div class="field"><label for="linkedin">LinkedIn</label><input id="linkedin" type="url" placeholder="https://linkedin.com/..."></div>
+     <div class="field"><label for="x">X</label><input id="x" type="url" placeholder="https://x.com/..."></div>
+     <div class="field"><label for="youtube">YouTube</label><input id="youtube" type="url" placeholder="https://youtube.com/..."></div>
+    </div>
+
+    <div class="save-row">
+     <span id="message">Loading your account profile...</span>
+     <button class="primary" id="saveButton" type="submit">Save profile</button>
+    </div>
+   </form>
+  </section>
+ </div>
+</main>
+
+<script>
+const API = `${location.protocol}//${location.hostname}:5001/api/v1/auth`;
+const $ = id => document.getElementById(id);
+const theme = localStorage.getItem('artverse-theme') || 'dark';
+document.documentElement.dataset.theme = theme;
+$('themeButton').onclick = () => {
+  const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  document.documentElement.dataset.theme = next;
+  localStorage.setItem('artverse-theme', next);
+};
+
+function splitList(value, max) {
+  return [...new Set(value.split(',').map(x => x.trim()).filter(Boolean))].slice(0,max);
+}
+function showAvatar(url) {
+  $('avatarPreview').src = url || 'https://placehold.co/200x200/17233a/ffffff?text=AG';
+}
+$('avatarUrl').addEventListener('input', () => showAvatar($('avatarUrl').value));
+
+async function loadProfile() {
+  try {
+    const response = await fetch(`${API}/profile`, {credentials:'include'});
+    const data = await response.json();
+    if (!response.ok) {
+      if (response.status === 401) location.href = '/customer/';
+      throw new Error(data.error || 'Could not load profile');
+    }
+
+    const user = data.user;
+    const p = user.profile || {};
+    const links = p.socialLinks || {};
+    $('displayName').value = user.displayName || '';
+    $('username').value = user.username || '';
+    $('bio').value = p.bio || '';
+    $('country').value = p.country || '';
+    $('city').value = p.city || '';
+    $('avatarUrl').value = p.avatarUrl || '';
+    $('website').value = p.website || '';
+    $('specialties').value = (p.specialties || []).join(', ');
+    $('skills').value = (p.skills || []).join(', ');
+    for (const key of ['instagram','behance','dribbble','linkedin','x','youtube']) {
+      $(key).value = links[key] || '';
+    }
+
+    $('sideName').textContent = user.displayName || 'ARTVERSE member';
+    $('sideUsername').textContent = user.username ? '@' + user.username : 'Username not set';
+    $('sideEmail').textContent = user.email || '-';
+    $('sideStatus').textContent = user.status || '-';
+    $('sideVerified').textContent = user.emailVerified ? 'Verified' : 'Not verified';
+    $('sideJoined').textContent = user.createdAt ? new Date(user.createdAt).toLocaleDateString() : '-';
+    $('sideRoles').textContent = (user.roles || []).join(', ') || 'member';
+    showAvatar(p.avatarUrl);
+    $('message').textContent = 'Profile loaded.';
+  } catch (error) {
+    $('message').textContent = error.message;
+  }
+}
+
+$('profileForm').addEventListener('submit', async event => {
+  event.preventDefault();
+  const button = $('saveButton');
+  button.disabled = true;
+  $('message').textContent = 'Saving profile...';
+
+  const profile = {
+    bio: $('bio').value.trim(),
+    country: $('country').value.trim(),
+    city: $('city').value.trim(),
+    avatarUrl: $('avatarUrl').value.trim(),
+    website: $('website').value.trim(),
+    specialties: splitList($('specialties').value, 12),
+    skills: splitList($('skills').value, 30),
+    socialLinks: {}
+  };
+  for (const key of ['instagram','behance','dribbble','linkedin','x','youtube']) {
+    profile.socialLinks[key] = $(key).value.trim();
+  }
+
+  try {
+    const response = await fetch(`${API}/profile`, {
+      method:'PATCH',
+      credentials:'include',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        displayName:$('displayName').value.trim(),
+        username:$('username').value.trim().toLowerCase(),
+        profile
+      })
+    });
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error || 'Profile update failed');
+    $('sideName').textContent = data.user.displayName;
+    $('sideUsername').textContent = data.user.username ? '@' + data.user.username : 'Username not set';
+    $('message').textContent = 'Profile saved successfully.';
+  } catch (error) {
+    $('message').textContent = error.message;
+  } finally {
+    button.disabled = false;
+  }
+});
+
+loadProfile();
+</script>
+</body>
+</html>
