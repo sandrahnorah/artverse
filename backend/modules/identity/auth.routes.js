@@ -3,6 +3,8 @@ import bcrypt from 'bcryptjs';
 import { rateLimit } from 'express-rate-limit';
 import { z } from 'zod';
 
+import { config } from '../../config/env.js';
+import { sessionCookieClearOptionsFor } from '../../config/session-cookie.js';
 import User from './user.model.js';
 
 const router = Router();
@@ -297,12 +299,7 @@ router.post('/logout', async (req, res) => {
     });
   });
 
-  res.clearCookie('artverse.sid', {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === 'production',
-    sameSite: 'lax',
-    path: '/'
-  });
+  res.clearCookie('artverse.sid', sessionCookieClearOptionsFor(config.NODE_ENV));
 
   return res.json({
     success: true,

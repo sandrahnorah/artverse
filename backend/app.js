@@ -6,6 +6,7 @@ import MongoStore from 'connect-mongo';
 import rateLimit from 'express-rate-limit';
 
 import { config } from './config/env.js';
+import { sessionCookieOptionsFor } from './config/session-cookie.js';
 import healthRoutes from './routes/health.routes.js';
 import authRoutes from './modules/identity/auth.routes.js';
 import adminRoutes from './modules/identity/admin.routes.js';
@@ -76,13 +77,7 @@ app.use(session({
     touchAfter: 300
   }),
 
-  cookie: {
-    httpOnly: true,
-    secure: config.NODE_ENV === 'production',
-    sameSite: 'lax',
-    maxAge: 12 * 60 * 60 * 1000,
-    path: '/'
-  }
+  cookie: sessionCookieOptionsFor(config.NODE_ENV)
 }));
 
 app.get('/', (_req, res) => {
